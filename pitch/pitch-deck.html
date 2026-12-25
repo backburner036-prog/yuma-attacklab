@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuma AttackLab — Pitch</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0b0e1a;color:#e8ecf8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+.batik{height:14px;background-image:radial-gradient(circle at 7px 7px,transparent 4px,#d9a441 4.5px,#d9a441 5.5px,transparent 6px),radial-gradient(circle at 21px 7px,transparent 4px,#7c6bd9 4.5px,#7c6bd9 5.5px,transparent 6px);background-size:28px 14px;opacity:.85}
+.slide{display:none;height:calc(100vh - 14px);padding:6vh 8vw;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+h1{font-size:64px;line-height:1.05}h2{font-size:44px;margin-bottom:24px}.gold{color:#e8b84b}.mut{color:#aab4d4}
+p,li{font-size:23px;line-height:1.5}.mut p{font-size:21px}
+ul{padding-left:28px}li{margin:10px 0}
+.big{font-size:96px;font-weight:800;line-height:1}.row{display:flex;gap:48px;align-items:flex-end;flex-wrap:wrap;margin:28px 0}
+.card{background:#141a30;border:1px solid #2a3358;border-radius:16px;padding:26px 30px;flex:1;min-width:300px}
+.red{color:#ff7a7a}.blue{color:#6db3ff}.green{color:#3fd9a4}
+.tag{align-self:flex-start;display:inline-block;background:#e8b84b;color:#14100a;font-weight:700;border-radius:999px;padding:6px 16px;font-size:16px;margin-bottom:20px}
+code{background:#1c2444;padding:3px 10px;border-radius:8px;font-size:20px}
+#nav{position:fixed;bottom:22px;right:30px;color:#8b96bd;font-size:16px}
+#bar{position:fixed;bottom:0;left:0;height:5px;background:#e8b84b;transition:width .25s}
+table{border-collapse:collapse;font-size:21px;margin-top:14px}td,th{padding:9px 22px 9px 0;text-align:left}th{color:#aab4d4;font-weight:600}
+</style></head><body>
+<div class="batik"></div>
+
+<section class="slide on">
+<div class="tag">Bittensor Global Hackathon · Track 2 · Developer Tools</div>
+<h1>Yuma <span class="gold">AttackLab</span></h1>
+<p style="margin-top:26px;max-width:900px">How much attacker stake does it take to steal honest miners' rewards?
+Find out <b>before mainnet</b> — not after.</p>
+<p class="mut" style="margin-top:30px">Offline incentive-mechanism stress lab · Python stdlib only · deterministic · 16/16 tests · by AKAS</p>
+</section>
+
+<section class="slide">
+<h2>The problem: mechanisms fail <span class="gold">adversarially</span></h2>
+<ul>
+<li><b>Collusion rings</b> — validators inflate miners they control</li>
+<li><b>Sybil swarms</b> — one operator, half the miner population</li>
+<li><b>Weight-copying</b> — validators copy instead of evaluating</li>
+<li><b>Lazy free-riders</b> — emissions for near-zero work</li>
+<li><b>Stake whales</b> — one validator captures consensus</li>
+</ul>
+<p class="mut" style="margin-top:24px">Dashboards show what already happened on-chain. Designers need the pre-launch what-if, with numbers.</p>
+</section>
+
+<section class="slide">
+<h2>The lab: 6 attacks × 4 mechanisms</h2>
+<div class="row">
+<div class="card"><p><b>Population</b></p><p class="mut">Miners with ground-truth quality · stake-weighted validators · defaults 20/12, verified at 256/64 · seeded, deterministic</p></div>
+<div class="card"><p><b>Mechanisms</b></p><p class="mut">Naive stake-weighted mean · Yuma kappa-clip · plain median · trimmed mean</p></div>
+<div class="card"><p><b>Outputs</b></p><p class="mut">JSON · HTML report · slider dashboard — every point precomputed by the same simulation</p></div>
+</div>
+<p>Metrics: honest share · attacker share · attacker ROI · Spearman vs true quality · Gini · validator trust.
+Sweep attacker stake 0–80% to find each mechanism's <b>breakpoint</b>.</p>
+</section>
+
+<section class="slide">
+<h2>Collusion, 35% attacker stake</h2>
+<div class="row">
+<div><div class="big red">37.4%</div><p class="mut">attacker share — naive mean<br>Spearman vs quality: 0.033</p></div>
+<div><div class="big blue">6.3%</div><p class="mut">attacker share — Yuma kappa-clip<br>Spearman vs quality: 0.973</p></div>
+</div>
+<p>Clipping works — <b>below kappa</b>. Multi-seed (1/7/42/123/999): naive 37.0–37.5%, Yuma 5.0–6.6%. Not a seed artifact — at 256 miners / 64 validators: 37.0% vs 5.4%.</p>
+</section>
+
+<section class="slide">
+<h2>Then the cliff — and <span class="gold">two thresholds</span></h2>
+<div class="row">
+<div><div class="big">91.2%</div><p class="mut">honest share at 45% attacker stake</p></div>
+<div><div class="big gold">46.0%</div><p class="mut">at exactly 50% (= kappa)</p></div>
+<div><div class="big red">0.0%</div><p class="mut">at 51% · whale at 55%: honest 0.0%, naive still leaves 43.7%</p></div>
+</div>
+<p>Attacker weights reach consensus at stake = <b>kappa</b>; honest miners lose it past <b>1 − kappa</b>.
+They coincide only at kappa 0.50. Above 0.50, honest consensus collapses <i>before</i> the attacker holds a majority.
+Kappa-majority capture is the price of majority-stake consensus — budget for it.</p>
+</section>
+
+<section class="slide">
+<h2>More attacks, same lab</h2>
+<table>
+<tr><th>Scenario</th><th>Naive</th><th>Yuma kappa-clip</th><th>Reading</th></tr>
+<tr><td>Sybil swarm, 30% stake</td><td class="red">36.6%</td><td class="blue">13.9%</td><td>attacker share</td></tr>
+<tr><td>Lazy free-riders</td><td>1.6%</td><td class="blue">0.9%</td><td>starved by honest scoring</td></tr>
+<tr><td>Weight-copying trust</td><td colspan="2">copiers <b>0.9933</b> &gt; honest 0.9906</td><td>trust alone cannot detect copying</td></tr>
+<tr><td>Trimmed mean, collusion</td><td colspan="2" class="red">leaks a constant 28.6%</td><td>stake-blind ≠ safe</td></tr>
+</table>
+<p class="mut" style="margin-top:22px">Median / trimmed mean ignore stake and depend on validator count — they trade stake attacks for Sybil-UID attacks.</p>
+</section>
+
+<section class="slide">
+<h2>Why this wins its users</h2>
+<ul>
+<li><b>Pre-launch, not post-mortem</b> — explorers observe; AttackLab predicts breakpoints</li>
+<li><b>Identical 0.50 breakpoints explained</b> — coarse-grid artifact; naive leaks linearly, Yuma falls off a cliff</li>
+<li><b>CI-ready</b> — zero dependencies, no keys, no network; run it on every mechanism change</li>
+<li><b>Free &amp; open (MIT)</b> — wedge: a breakpoint report attached to every subnet proposal</li>
+</ul>
+<p class="mut" style="margin-top:20px">Next: archetype scenario packs · validator-count sweeps · CI gate · hosted large-grid sweeps. No user or revenue numbers claimed — prototype seeking its first subnet teams.</p>
+</section>
+
+<section class="slide">
+<h2>Run it. Break it. Ship safer.</h2>
+<p><code>python3 -m yuma_attacklab run --scenario all</code></p>
+<p style="margin-top:16px"><code>python3 -m yuma_attacklab dashboard</code> &nbsp;·&nbsp; <code>python3 -m unittest discover -s tests -v</code></p>
+<p class="mut" style="margin-top:30px;max-width:980px">Disclosure: newly written during this hackathon. Simplified single-step Yuma model — stake-weighted kappa-median,
+upward clipping, sigmoid trust; not an exact chain implementation (no bond EMA, liquid alpha, commit-reveal, immunity).
+Findings are model properties under stated parameters, verified across five seeds. MIT · AKAS.</p>
+</section>
+
+<div id="nav"></div><div id="bar"></div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+const q=new URLSearchParams(location.search);if(q.get('slide'))i=Math.min(s.length-1,Math.max(0,+q.get('slide')-1));
+function show(){s.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('nav').textContent=(i+1)+' / '+s.length+'  ·  ← →';
+document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')i=Math.min(s.length-1,i+1);
+if(e.key==='ArrowLeft')i=Math.max(0,i-1);show();});
+addEventListener('click',e=>{i=e.clientX<innerWidth/3?Math.max(0,i-1):Math.min(s.length-1,i+1);show();});
+show();
+</script></body></html>

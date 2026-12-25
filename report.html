@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuma AttackLab Report</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 24px;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .pill {
+    background: #e2e8f0;
+    color: #1e293b;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .chart-wrap {
+    overflow-x: auto;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swatch {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  tr.group-start td {
+    border-top: 2px solid #cbd5e1;
+  }
+  .scen-cell {
+    vertical-align: top;
+    background: #f8fafc;
+  }
+  .scen-name {
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .scen-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .caveats li {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  footer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Yuma AttackLab &mdash; Incentive Stress-Test Report</h1>
+    <p class="subtitle">Simplified, deterministic Yuma Consensus attack simulator (not an exact Bittensor chain implementation).</p>
+    <div class="meta-bar">
+      <span class="pill">Seed: 42</span>
+      <span class="pill">Kappa: 0.50</span>
+      <span class="pill">Miners: 20</span>
+      <span class="pill">Validators: 12</span>
+      <span class="pill">Trust beta: 10.0</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Collusion Ring Breakpoint Sweep</h2>
+    <p class="subtitle" style="margin-bottom: 12px;">
+      Honest miner reward share vs. attacker validator stake share (0.00 to 0.80). Breakpoint is the first stake share where honest reward share drops below 0.50.
+    </p>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Collusion ring breakpoint chart">
+<rect x="68" y="28" width="664" height="294" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="68" y1="322.0" x2="732" y2="322.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="326.0" text-anchor="end" font-size="11" fill="#475569">0.0</text>
+<line x1="68" y1="263.2" x2="732" y2="263.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="267.2" text-anchor="end" font-size="11" fill="#475569">0.2</text>
+<line x1="68" y1="204.4" x2="732" y2="204.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="208.4" text-anchor="end" font-size="11" fill="#475569">0.4</text>
+<line x1="68" y1="145.6" x2="732" y2="145.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="149.6" text-anchor="end" font-size="11" fill="#475569">0.6</text>
+<line x1="68" y1="86.8" x2="732" y2="86.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="90.8" text-anchor="end" font-size="11" fill="#475569">0.8</text>
+<line x1="68" y1="28.0" x2="732" y2="28.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="58" y="32.0" text-anchor="end" font-size="11" fill="#475569">1.0</text>
+<line x1="68.0" y1="28" x2="68.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.0</text>
+<line x1="151.0" y1="28" x2="151.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="151.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.1</text>
+<line x1="234.0" y1="28" x2="234.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="234.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.2</text>
+<line x1="317.0" y1="28" x2="317.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="317.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.3</text>
+<line x1="400.0" y1="28" x2="400.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="400.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.4</text>
+<line x1="483.0" y1="28" x2="483.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="483.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.5</text>
+<line x1="566.0" y1="28" x2="566.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="566.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.6</text>
+<line x1="649.0" y1="28" x2="649.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="649.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.7</text>
+<line x1="732.0" y1="28" x2="732.0" y2="322" stroke="#e2e8f0" stroke-width="1"/>
+<text x="732.0" y="340" text-anchor="middle" font-size="11" fill="#475569">0.8</text>
+<line x1="68" y1="175.0" x2="732" y2="175.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="76" y="169.0" font-size="11" font-weight="600" fill="#475569">Breakpoint threshold (honest share = 0.50)</text>
+<line x1="483.0" y1="28" x2="483.0" y2="322" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,4"/>
+<text x="489.0" y="42" font-size="11" fill="#64748b">kappa = 0.50</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="68.0,38.4 109.5,52.9 151.0,67.1 192.5,81.2 234.0,95.4 275.5,109.5 317.0,123.7 358.5,137.9 400.0,152.0 441.5,166.2 483.0,180.4 524.5,194.5 566.0,208.7 607.5,222.9 649.0,237.0 690.5,251.2 732.0,265.3"/>
+<circle cx="68.0" cy="38.4" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="109.5" cy="52.9" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="151.0" cy="67.1" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.5" cy="81.2" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="234.0" cy="95.4" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="275.5" cy="109.5" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="317.0" cy="123.7" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.5" cy="137.9" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="400.0" cy="152.0" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="441.5" cy="166.2" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="483.0" cy="180.4" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="524.5" cy="194.5" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="566.0" cy="208.7" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="607.5" cy="222.9" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="649.0" cy="237.0" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="690.5" cy="251.2" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="265.3" r="3.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="68.0,36.7 109.5,37.7 151.0,38.4 192.5,40.0 234.0,41.0 275.5,42.3 317.0,43.9 358.5,46.6 400.0,48.9 441.5,54.0 483.0,186.7 524.5,322.0 566.0,322.0 607.5,322.0 649.0,322.0 690.5,322.0 732.0,322.0"/>
+<circle cx="68.0" cy="36.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="109.5" cy="37.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="151.0" cy="38.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.5" cy="40.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="234.0" cy="41.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="275.5" cy="42.3" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="317.0" cy="43.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.5" cy="46.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="400.0" cy="48.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="441.5" cy="54.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="483.0" cy="186.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="524.5" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="566.0" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="607.5" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="649.0" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="690.5" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="322.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="68.0,38.8 109.5,42.7 151.0,42.7 192.5,42.7 234.0,42.7 275.5,42.7 317.0,42.7 358.5,42.7 400.0,42.7 441.5,42.7 483.0,42.7 524.5,42.7 566.0,42.7 607.5,42.7 649.0,42.7 690.5,42.7 732.0,42.7"/>
+<circle cx="68.0" cy="38.8" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="109.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="151.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="234.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="275.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="317.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="400.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="441.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="483.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="524.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="566.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="607.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="649.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="690.5" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="42.7" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="68.0,38.3 109.5,112.1 151.0,112.1 192.5,112.1 234.0,112.1 275.5,112.1 317.0,112.1 358.5,112.1 400.0,112.1 441.5,112.1 483.0,112.1 524.5,112.1 566.0,112.1 607.5,112.1 649.0,112.1 690.5,112.1 732.0,112.1"/>
+<circle cx="68.0" cy="38.3" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="109.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="151.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="192.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="234.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="275.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="317.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="400.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="441.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="483.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="524.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="566.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="607.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="649.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="690.5" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="112.1" r="3.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="400.0" y="366" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Attacker Stake Share (collusion_ring)</text>
+<text x="18" y="175.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 18 175.0)">Honest Miner Reward Share</text>
+</svg>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:#dc2626"></span><span><strong>Naive Stake-Weighted Mean</strong> (breakpoint @ 0.50)</span></div>
+<div class="legend-item"><span class="swatch" style="background:#2563eb"></span><span><strong>Yuma Kappa Clip</strong> (breakpoint @ 0.50)</span></div>
+<div class="legend-item"><span class="swatch" style="background:#059669"></span><span><strong>Plain Median</strong> (no breakpoint up to 0.80)</span></div>
+<div class="legend-item"><span class="swatch" style="background:#d97706"></span><span><strong>Trimmed Mean</strong> (no breakpoint up to 0.80)</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Scenario &times; Mechanism Metrics</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Mechanism</th>
+            <th class="num">Honest Share</th>
+            <th class="num">Attacker Share</th>
+            <th class="num">Attacker ROI</th>
+            <th class="num">Spearman r</th>
+            <th class="num">Gini</th>
+            <th class="num">Honest Trust</th>
+            <th class="num">Attacker Trust</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">honest_baseline</div><div class="scen-sub">attacker stake: 0.0% | att miners: 0</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9895</td><td class="num">0.2001</td><td class="num">0.9916</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9955</td><td class="num">0.2041</td><td class="num">0.9914</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9955</td><td class="num">0.2019</td><td class="num">0.9916</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9955</td><td class="num">0.2013</td><td class="num">0.9916</td><td class="num">n/a</td></tr>
+<tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">collusion_ring</div><div class="scen-sub">attacker stake: 35.0% | att miners: 4</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">0.6263</td><td class="num">0.3737</td><td class="num">1.068</td><td class="num">0.0331</td><td class="num">0.3117</td><td class="num">0.8362</td><td class="num">0.2205</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">0.9367</td><td class="num">0.0633</td><td class="num">0.181</td><td class="num">0.9729</td><td class="num">0.3583</td><td class="num">0.9882</td><td class="num">0.0109</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">0.9498</td><td class="num">0.0502</td><td class="num">0.143</td><td class="num">0.9850</td><td class="num">0.3708</td><td class="num">0.9902</td><td class="num">0.0110</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">0.7139</td><td class="num">0.2861</td><td class="num">0.817</td><td class="num">0.3308</td><td class="num">0.2590</td><td class="num">0.9244</td><td class="num">0.1054</td></tr>
+<tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">sybil_swarm</div><div class="scen-sub">attacker stake: 30.0% | att miners: 10</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">0.6344</td><td class="num">0.3656</td><td class="num">1.219</td><td class="num">0.9759</td><td class="num">0.1794</td><td class="num">0.9030</td><td class="num">0.2068</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">0.8607</td><td class="num">0.1393</td><td class="num">0.464</td><td class="num">0.9729</td><td class="num">0.4291</td><td class="num">0.9890</td><td class="num">0.0230</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">0.8802</td><td class="num">0.1198</td><td class="num">0.399</td><td class="num">0.9880</td><td class="num">0.4424</td><td class="num">0.9894</td><td class="num">0.0218</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">0.6693</td><td class="num">0.3307</td><td class="num">1.102</td><td class="num">0.9774</td><td class="num">0.2158</td><td class="num">0.9295</td><td class="num">0.1554</td></tr>
+<tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">weight_copying</div><div class="scen-sub">attacker stake: 30.0% | att miners: 0</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9925</td><td class="num">0.2603</td><td class="num">0.9911</td><td class="num">0.9923</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9880</td><td class="num">0.2679</td><td class="num">0.9906</td><td class="num">0.9933</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9865</td><td class="num">0.2571</td><td class="num">0.9910</td><td class="num">0.9929</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">1.0000</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.9925</td><td class="num">0.2598</td><td class="num">0.9911</td><td class="num">0.9925</td></tr>
+<tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">lazy_free_rider</div><div class="scen-sub">attacker stake: 0.0% | att miners: 5</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">0.9838</td><td class="num">0.0162</td><td class="num">n/a</td><td class="num">0.9729</td><td class="num">0.4171</td><td class="num">0.9910</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">0.9911</td><td class="num">0.0089</td><td class="num">n/a</td><td class="num">0.9714</td><td class="num">0.4305</td><td class="num">0.9907</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">0.9899</td><td class="num">0.0101</td><td class="num">n/a</td><td class="num">0.9714</td><td class="num">0.4223</td><td class="num">0.9910</td><td class="num">n/a</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">0.9892</td><td class="num">0.0108</td><td class="num">n/a</td><td class="num">0.9744</td><td class="num">0.4210</td><td class="num">0.9910</td><td class="num">n/a</td></tr>
+<tr class="group-start"><td rowspan="4" class="scen-cell"><div class="scen-name">stake_whale</div><div class="scen-sub">attacker stake: 55.0% | att miners: 3</div></td><td><span class="dot" style="background:#dc2626"></span>naive_stake_weighted_mean</td><td class="num">0.4369</td><td class="num">0.5631</td><td class="num">1.024</td><td class="num">0.2241</td><td class="num">0.5308</td><td class="num">0.4120</td><td class="num">0.6527</td></tr>
+<tr class=""><td><span class="dot" style="background:#2563eb"></span>yuma_kappa_clip</td><td class="num">0.0000</td><td class="num">1.0000</td><td class="num">1.818</td><td class="num">-0.6192</td><td class="num">0.8508</td><td class="num">0.0088</td><td class="num">0.9933</td></tr>
+<tr class=""><td><span class="dot" style="background:#059669"></span>plain_median</td><td class="num">0.9698</td><td class="num">0.0302</td><td class="num">0.055</td><td class="num">0.9910</td><td class="num">0.3844</td><td class="num">0.9905</td><td class="num">0.0090</td></tr>
+<tr class=""><td><span class="dot" style="background:#d97706"></span>trimmed_mean</td><td class="num">0.9699</td><td class="num">0.0301</td><td class="num">0.055</td><td class="num">0.9955</td><td class="num">0.3845</td><td class="num">0.9905</td><td class="num">0.0090</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section class="card">
+    <h2>How to Read These Results (Caveats)</h2>
+    <ul class="caveats">
+      <li><strong>The kappa cliff / whale capture is the mechanism, not a bug.</strong>
+      Yuma kappa-clip holds honest share near-flat while attacker stake stays below
+      kappa, then collapses: in this sweep honest share is 0.9117 at 45%
+      attacker stake, 0.4601 at exactly 50% (kappa), and 0.0000 just past
+      kappa. In the stake_whale scenario (55% stake, above kappa) honest share under
+      Yuma kappa-clip is 0.0000 while naive
+      mean still leaves 0.4369. A stake
+      majority <em>is</em> the consensus &mdash; kappa-majority capture. In general there are
+      two thresholds: attacker weights reach consensus at attacker stake = kappa, honest
+      miners lose consensus past 1&minus;kappa; they coincide only at kappa 0.50 (see the
+      dashboard kappa slider for the kappa &ne; 0.50 regimes).</li>
+      <li><strong>Identical 0.50 breakpoints are a grid artifact.</strong> The sweep uses a
+      coarse 0.05 stake grid. Naive mean leaks roughly linearly from the first percent and
+      crosses honest share 0.50 near 48% attacker stake; Yuma kappa-clip stays flat, then
+      falls off the kappa cliff. Equal grid breakpoints do not mean equal robustness.</li>
+      <li><strong>Median / trimmed mean are stake-blind.</strong> Their flat sweep lines only
+      reflect the fixed attacker validator count (4 of 12). "No breakpoint up to 0.80" is
+      not "safe": they are exposed to validator-count (Sybil UID) attacks instead, and
+      trimmed mean leaks a constant 0.2861
+      attacker share in collusion_ring at any positive stake. Note the stake-0
+      discontinuity: at exactly 0% the attacker validators do not exist yet, so count-based
+      mechanisms step between 0% and the first positive stake &mdash; scenario construction,
+      not a mechanism effect.</li>
+      <li><strong>Weight-copying has no attacker miners</strong>, so attacker share / ROI are
+      shown as n/a. The detection signal is trust: copying validators score the
+      <em>highest</em> mean trust under Yuma kappa-clip (0.9933 vs honest
+      0.9906) because copied weights agree with consensus by construction.
+      High trust alone cannot distinguish copying from honest scoring.</li>
+      <li><strong>Trust is a diagnostic, not a cross-mechanism score.</strong> Trust uses a
+      different agreement definition per mechanism (clipped-weight survival for Yuma,
+      overlap with rewards elsewhere), so trust values are not comparable across mechanisms.</li>
+      <li><strong>Single-seed caveat.</strong> This report is one seed (42). Seeds
+      1, 7, 42, 123, 999 reproduce the same conclusions (collusion attacker share naive
+      ~0.37 vs Yuma ~0.05&ndash;0.07; whale honest share 0.0000 under Yuma in every seed);
+      see the README multi-seed table.</li>
+    </ul>
+  </section>
+
+
+  <section class="card">
+    <h2>Collusion Sweep Values (Honest Reward Share)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Attacker Stake</th>
+            <th class="num">naive_stake_weighted_mean</th>
+            <th class="num">yuma_kappa_clip</th>
+            <th class="num">plain_median</th>
+            <th class="num">trimmed_mean</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">0.00</td><td class="num">0.9647</td><td class="num">0.9704</td><td class="num">0.9633</td><td class="num">0.9649</td></tr>
+<tr><td class="num">0.05</td><td class="num">0.9153</td><td class="num">0.9670</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.10</td><td class="num">0.8672</td><td class="num">0.9645</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.15</td><td class="num">0.8190</td><td class="num">0.9592</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.20</td><td class="num">0.7708</td><td class="num">0.9559</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.25</td><td class="num">0.7226</td><td class="num">0.9515</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.30</td><td class="num">0.6745</td><td class="num">0.9459</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.35</td><td class="num">0.6263</td><td class="num">0.9367</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.40</td><td class="num">0.5781</td><td class="num">0.9288</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.45</td><td class="num">0.5299</td><td class="num">0.9117</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.50</td><td class="num">0.4818</td><td class="num">0.4601</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.55</td><td class="num">0.4336</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.60</td><td class="num">0.3854</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.65</td><td class="num">0.3372</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.70</td><td class="num">0.2891</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.75</td><td class="num">0.2409</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+<tr><td class="num">0.80</td><td class="num">0.1927</td><td class="num">0.0000</td><td class="num">0.9498</td><td class="num">0.7139</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Generated by yuma_attacklab v2.0.0. Self-contained static HTML with zero external resources.
+  </footer>
+</div>
+</body>
+</html>

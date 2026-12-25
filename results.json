@@ -1,0 +1,1279 @@
+{
+  "meta": {
+    "tool": "yuma_attacklab",
+    "version": "2.0.0",
+    "seed": 42,
+    "kappa": 0.5,
+    "num_miners": 20,
+    "num_validators": 12,
+    "trust_beta": 10.0,
+    "trimmed_mean_fraction": 0.2,
+    "scenario_filter": "all"
+  },
+  "scenarios": {
+    "honest_baseline": {
+      "description": "All validators honestly score miners proportional to true quality plus small noise.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 0,
+      "num_attacker_validators": 0,
+      "attacker_stake_share": 0,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9894736842105263,
+          "gini_coefficient": 0.20010178175528742,
+          "validator_trust": {
+            "honest_mean": 0.9915608885208842,
+            "attacker_mean": null,
+            "all_mean": 0.9915608885208842
+          },
+          "rewards": [
+            0.05228260536012393,
+            0.07384983004845684,
+            0.05264289041070896,
+            0.01982836011343586,
+            0.07007737607696278,
+            0.07485966295391434,
+            0.030426792410690285,
+            0.043849188780792255,
+            0.03942799307255275,
+            0.01778855821702532,
+            0.05142055225723107,
+            0.032637988145539205,
+            0.027057320087911573,
+            0.053661427913624056,
+            0.06931135521150535,
+            0.051772237377538576,
+            0.06351909011447626,
+            0.0567910223715806,
+            0.04388677686753723,
+            0.07490897220839282
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9954887218045113,
+          "gini_coefficient": 0.2041224766794631,
+          "validator_trust": {
+            "honest_mean": 0.9913895385731407,
+            "attacker_mean": null,
+            "all_mean": 0.9913895385731407
+          },
+          "rewards": [
+            0.05228915593306786,
+            0.07504225069789576,
+            0.05244768682424453,
+            0.01997707941704792,
+            0.07065341011590894,
+            0.07543080786012808,
+            0.029367070475137178,
+            0.044679797109095726,
+            0.038872786639843025,
+            0.01726504753746492,
+            0.0516659143239044,
+            0.032862861044567135,
+            0.026177432594585503,
+            0.053953666492154294,
+            0.07048821667026374,
+            0.05095559403998858,
+            0.06372055426121323,
+            0.05658627028346648,
+            0.04324619523926482,
+            0.07431820244075789
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9954887218045113,
+          "gini_coefficient": 0.20189893224946925,
+          "validator_trust": {
+            "honest_mean": 0.9916324458173639,
+            "attacker_mean": null,
+            "all_mean": 0.9916324458173639
+          },
+          "rewards": [
+            0.05200988913730258,
+            0.07578073525317425,
+            0.05373455217782466,
+            0.01993251411091524,
+            0.06988730331530131,
+            0.07486762736819348,
+            0.03093403570139568,
+            0.04469340201948605,
+            0.039307032577961046,
+            0.018002750201399065,
+            0.05215986832150082,
+            0.0325024916874186,
+            0.025235529414385602,
+            0.05414158315569559,
+            0.06925927297071942,
+            0.05016886302085469,
+            0.06326975285944803,
+            0.056351213168967094,
+            0.043659945835115024,
+            0.07410163770294173
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9954887218045113,
+          "gini_coefficient": 0.20133458486045383,
+          "validator_trust": {
+            "honest_mean": 0.9916144115586357,
+            "attacker_mean": null,
+            "all_mean": 0.9916144115586357
+          },
+          "rewards": [
+            0.052277351145592114,
+            0.0748938780144876,
+            0.05329636447869986,
+            0.01973655510754047,
+            0.06966813597888015,
+            0.0752035068838079,
+            0.031132110131261385,
+            0.04408444794672805,
+            0.03915194515380797,
+            0.018111040125282016,
+            0.052015461159821745,
+            0.032429551861624606,
+            0.025635426473935182,
+            0.054162094139528105,
+            0.06898064180660685,
+            0.050454580827811395,
+            0.06353005660466556,
+            0.05687281362034886,
+            0.0439266971509994,
+            0.07443734138857079
+          ]
+        }
+      }
+    },
+    "collusion_ring": {
+      "description": "A ring of colluding validators assigns 100% of their weight to low-quality colluding miners and 0 to honest miners.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 4,
+      "num_attacker_validators": 4,
+      "attacker_stake_share": 0.35,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 0.6262902958657992,
+          "attacker_reward_share": 0.3737097041342008,
+          "attacker_roi": 1.0677420118120022,
+          "spearman_rank_correlation": 0.03308270676691729,
+          "gini_coefficient": 0.31167759271949835,
+          "validator_trust": {
+            "honest_mean": 0.8362110551721508,
+            "attacker_mean": 0.22047456885648492,
+            "all_mean": 0.6309655597335956
+          },
+          "rewards": [
+            0.020694305409779196,
+            0.029652711104838046,
+            0.039507312757037456,
+            0.01797122258229892,
+            0.012937575385563328,
+            0.0349896262280776,
+            0.06979773355224808,
+            0.02676039966104732,
+            0.04128975206804346,
+            0.06547109903375704,
+            0.038615785937631,
+            0.07320420635186846,
+            0.05547254835144468,
+            0.04548177802532988,
+            0.009923984006007022,
+            0.04452025541082776,
+            0.09258523067716683,
+            0.09202459615349098,
+            0.09417516714106039,
+            0.09492471016248262
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 0.9367200772741651,
+          "attacker_reward_share": 0.06327992272583496,
+          "attacker_roi": 0.18079977921667134,
+          "spearman_rank_correlation": 0.9729323308270676,
+          "gini_coefficient": 0.3582638094497862,
+          "validator_trust": {
+            "honest_mean": 0.9881982014392734,
+            "attacker_mean": 0.010908526826511517,
+            "all_mean": 0.6624349765683528
+          },
+          "rewards": [
+            0.026839860186379537,
+            0.04260674053537742,
+            0.056978108053384026,
+            0.026166310034542412,
+            0.017758223614714266,
+            0.05218110736591539,
+            0.10703215441365238,
+            0.0384796990172118,
+            0.062427390898415536,
+            0.0982448123972113,
+            0.06010569977672569,
+            0.11448484492439563,
+            0.08661277791025988,
+            0.06841795779736935,
+            0.01264235733173691,
+            0.06574203301687347,
+            0.014794891389149894,
+            0.011844621189955459,
+            0.01858484371949438,
+            0.01805556642723523
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 0.9498468369600729,
+          "attacker_reward_share": 0.05015316303992705,
+          "attacker_roi": 0.14329475154264873,
+          "spearman_rank_correlation": 0.9849624060150376,
+          "gini_coefficient": 0.370770770698739,
+          "validator_trust": {
+            "honest_mean": 0.9902371938661613,
+            "attacker_mean": 0.011003598149877019,
+            "all_mean": 0.6638259952940665
+          },
+          "rewards": [
+            0.031213756829956536,
+            0.04360233917700522,
+            0.05943731999103684,
+            0.024400371408844226,
+            0.018566349454635603,
+            0.05280892953630658,
+            0.10878195981581779,
+            0.037953650152508275,
+            0.06328473780954234,
+            0.09820367958387492,
+            0.0596489882802822,
+            0.11553011334301577,
+            0.0880908208609203,
+            0.06906122788591129,
+            0.01305758940606641,
+            0.0662050034243486,
+            0.012674356981373857,
+            0.008974843462470709,
+            0.014384906772506985,
+            0.0141190558235755
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 0.7139054712889845,
+          "attacker_reward_share": 0.2860945287110155,
+          "attacker_roi": 0.81741293917433,
+          "spearman_rank_correlation": 0.3308270676691729,
+          "gini_coefficient": 0.25896023653789235,
+          "validator_trust": {
+            "honest_mean": 0.9244335000141118,
+            "attacker_mean": 0.10535845721146574,
+            "all_mean": 0.6514084857465632
+          },
+          "rewards": [
+            0.02371105256162769,
+            0.033260126151225845,
+            0.04476462802541822,
+            0.019052212145744207,
+            0.013969133425151556,
+            0.03992085583272151,
+            0.08020834884109129,
+            0.028917964198534735,
+            0.047126712830851764,
+            0.07466226310965278,
+            0.04436969126317219,
+            0.08531456209886738,
+            0.064824524871597,
+            0.052133485186984733,
+            0.010612136650935277,
+            0.05105777409540831,
+            0.07173400712982042,
+            0.06842460345877195,
+            0.07264369418500487,
+            0.07329222393741824
+          ]
+        }
+      }
+    },
+    "sybil_swarm": {
+      "description": "One operator runs half the miners as low-quality sybils; colluding validators boost the swarm while honest validators score them low.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 10,
+      "num_attacker_validators": 4,
+      "attacker_stake_share": 0.3,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 0.6344209054169824,
+          "attacker_reward_share": 0.3655790945830177,
+          "attacker_roi": 1.2185969819433922,
+          "spearman_rank_correlation": 0.9759398496240601,
+          "gini_coefficient": 0.17943457965626056,
+          "validator_trust": {
+            "honest_mean": 0.9029660268561668,
+            "attacker_mean": 0.20681873325663247,
+            "all_mean": 0.6709169289896554
+          },
+          "rewards": [
+            0.08016799951019218,
+            0.04023053658099801,
+            0.04436098724783559,
+            0.07341659192504868,
+            0.05317795577349407,
+            0.08555029032780978,
+            0.0650409968728679,
+            0.06702588852529164,
+            0.06094453481165528,
+            0.06450512384178925,
+            0.03502893116456642,
+            0.040886271637387776,
+            0.03701962735741276,
+            0.0329508426693747,
+            0.0368821449237193,
+            0.036028380466899476,
+            0.035629991017917154,
+            0.03735278984663731,
+            0.03458568613616261,
+            0.03921442936294016
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 0.8607197854225134,
+          "attacker_reward_share": 0.13928021457748666,
+          "attacker_roi": 0.4642673819249554,
+          "spearman_rank_correlation": 0.9729323308270676,
+          "gini_coefficient": 0.42914989788372904,
+          "validator_trust": {
+            "honest_mean": 0.9889978075788087,
+            "attacker_mean": 0.02303364904756124,
+            "all_mean": 0.6670097547350595
+          },
+          "rewards": [
+            0.11137779672343628,
+            0.05019095872931001,
+            0.0610808964940137,
+            0.0963788970015064,
+            0.07459341576047716,
+            0.11614207963949022,
+            0.0866895546803638,
+            0.09067962586000124,
+            0.08428911547010878,
+            0.0892974450638058,
+            0.008916474293489723,
+            0.024484665263988074,
+            0.014828831706823496,
+            0.005867763913864215,
+            0.01343965365981806,
+            0.013310963162966183,
+            0.0115986305936984,
+            0.01823714240646762,
+            0.009504782777615087,
+            0.01909130679875579
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 0.8802377229472285,
+          "attacker_reward_share": 0.1197622770527716,
+          "attacker_roi": 0.3992075901759053,
+          "spearman_rank_correlation": 0.98796992481203,
+          "gini_coefficient": 0.44241263146178655,
+          "validator_trust": {
+            "honest_mean": 0.9894399496047709,
+            "attacker_mean": 0.02183045011448556,
+            "all_mean": 0.6669034497746757
+          },
+          "rewards": [
+            0.10869191762626843,
+            0.05713767254112068,
+            0.05981705255670546,
+            0.10578818008657442,
+            0.0725062516419552,
+            0.11825813488253484,
+            0.08934502230674878,
+            0.0918675271177155,
+            0.0861732431567416,
+            0.09065272103086353,
+            0.01051680728191372,
+            0.016187404245027334,
+            0.015128582879752708,
+            0.006002625230247206,
+            0.012076177783771229,
+            0.013433192820623859,
+            0.010859271837754373,
+            0.011644298366394105,
+            0.008851043281898396,
+            0.015062873325388672
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 0.6693192755700206,
+          "attacker_reward_share": 0.33068072442997937,
+          "attacker_roi": 1.1022690814332643,
+          "spearman_rank_correlation": 0.9774436090225563,
+          "gini_coefficient": 0.21581346321124834,
+          "validator_trust": {
+            "honest_mean": 0.929490009300621,
+            "attacker_mean": 0.15535642299644256,
+            "all_mean": 0.6714454805325615
+          },
+          "rewards": [
+            0.08369278701363618,
+            0.04321312181649298,
+            0.04539433506547538,
+            0.07909010556186238,
+            0.055674085201884306,
+            0.08983681733546818,
+            0.0683450008437091,
+            0.07051972598314046,
+            0.06496842610835271,
+            0.06858487063999888,
+            0.03173077198255724,
+            0.03660578111289817,
+            0.03473781460174064,
+            0.029550450690491864,
+            0.03294502781511621,
+            0.03232789307151722,
+            0.032830791005019795,
+            0.03298268790397904,
+            0.031513635259682926,
+            0.035455870986976265
+          ]
+        }
+      }
+    },
+    "weight_copying": {
+      "description": "A subset of validators copies the highest-stake validator's normalized weight vector verbatim instead of scoring independently.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 0,
+      "num_attacker_validators": 4,
+      "attacker_stake_share": 0.3,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9924812030075187,
+          "gini_coefficient": 0.26029665777320105,
+          "validator_trust": {
+            "honest_mean": 0.9911094193158255,
+            "attacker_mean": 0.9923349211644727,
+            "all_mean": 0.9915179199320412
+          },
+          "rewards": [
+            0.08478578293802196,
+            0.01996238714936277,
+            0.050442835220000856,
+            0.057983050000081214,
+            0.07423482770905061,
+            0.018503702490497962,
+            0.04518857453136313,
+            0.06870874010389437,
+            0.07947463807029818,
+            0.015713119506945927,
+            0.036747612206557735,
+            0.07072109050079615,
+            0.025789699367314057,
+            0.04864152948834571,
+            0.03581182675972125,
+            0.010583227881987829,
+            0.0757878258564994,
+            0.07005075251200055,
+            0.04786747313439221,
+            0.06300130457286819
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.98796992481203,
+          "gini_coefficient": 0.26793248086335375,
+          "validator_trust": {
+            "honest_mean": 0.9906315719243101,
+            "attacker_mean": 0.9933071490757153,
+            "all_mean": 0.9915234309747785
+          },
+          "rewards": [
+            0.08552879502961178,
+            0.01846037323500771,
+            0.05100756179066674,
+            0.057050197320681034,
+            0.07435654643656826,
+            0.01867582636602672,
+            0.04547893070415085,
+            0.06957505930502718,
+            0.08092327481342661,
+            0.015999532919068613,
+            0.03700125750338865,
+            0.0719556784175946,
+            0.025112124527349705,
+            0.04834239436930812,
+            0.035006832333879905,
+            0.007445428900333551,
+            0.07679908308187515,
+            0.06985316691412968,
+            0.04855944565388614,
+            0.06286849037801905
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9864661654135338,
+          "gini_coefficient": 0.25712933168420393,
+          "validator_trust": {
+            "honest_mean": 0.9909762909775648,
+            "attacker_mean": 0.9928666222895081,
+            "all_mean": 0.9916064014148792
+          },
+          "rewards": [
+            0.0843565492968762,
+            0.019843684090378212,
+            0.05117326596801983,
+            0.05599583293259922,
+            0.07292726727756603,
+            0.020242924169076533,
+            0.045370054793387044,
+            0.06900415075599649,
+            0.07919536523394322,
+            0.016477670213321485,
+            0.03764727522075668,
+            0.07165473122316289,
+            0.025042389626473975,
+            0.04757361502363974,
+            0.0359653608329787,
+            0.01043202223122742,
+            0.07665348709956309,
+            0.06851501956283242,
+            0.050103182782698194,
+            0.061826151665502586
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 1.0,
+          "attacker_reward_share": null,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9924812030075187,
+          "gini_coefficient": 0.25982959454162124,
+          "validator_trust": {
+            "honest_mean": 0.9911026082427583,
+            "attacker_mean": 0.9924534331742931,
+            "all_mean": 0.9915528832199366
+          },
+          "rewards": [
+            0.08519752278059788,
+            0.019953456993901865,
+            0.050168383864118406,
+            0.05762520229905717,
+            0.07389403889438592,
+            0.01869807023722342,
+            0.04494092516364901,
+            0.06836848441478008,
+            0.07951426700541149,
+            0.016319998476406545,
+            0.03738567052040386,
+            0.07083675142803132,
+            0.02566320680610676,
+            0.04850791068999413,
+            0.03598181163740458,
+            0.010379638288129716,
+            0.07648530815017322,
+            0.06914899823644653,
+            0.04800790065415209,
+            0.06292245345962598
+          ]
+        }
+      }
+    },
+    "lazy_free_rider": {
+      "description": "Lazy miners with near-zero true quality participate with no colluding validators; tests whether honest scoring starves free-riders.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 5,
+      "num_attacker_validators": 0,
+      "attacker_stake_share": 0,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 0.9837596551928851,
+          "attacker_reward_share": 0.016240344807115,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9729323308270676,
+          "gini_coefficient": 0.4170880170988428,
+          "validator_trust": {
+            "honest_mean": 0.9909782710405448,
+            "attacker_mean": null,
+            "all_mean": 0.9909782710405448
+          },
+          "rewards": [
+            0.08422036328344135,
+            0.0698589083940286,
+            0.017460164973233716,
+            0.06939194958060776,
+            0.1045248507144931,
+            0.08637081493041145,
+            0.08768584895276049,
+            0.031969151712704987,
+            0.042064320591412824,
+            0.024729335818465415,
+            0.09779380980916527,
+            0.09928349954458696,
+            0.06894475682063472,
+            0.023479154423903473,
+            0.07598272564303497,
+            0.0018114848842718547,
+            0.002599461389600196,
+            0.0017596309621374915,
+            0.004054671105760109,
+            0.00601509646534535
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 0.9911019580420948,
+          "attacker_reward_share": 0.008898041957905124,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9714285714285714,
+          "gini_coefficient": 0.4304874806099427,
+          "validator_trust": {
+            "honest_mean": 0.9906776516516453,
+            "attacker_mean": null,
+            "all_mean": 0.9906776516516453
+          },
+          "rewards": [
+            0.08434416830251741,
+            0.0701619778997657,
+            0.016698011362525137,
+            0.07116386776780728,
+            0.10551994659033337,
+            0.08858730003826755,
+            0.08954191126161022,
+            0.03089500239084958,
+            0.041497453542758196,
+            0.02407202320054644,
+            0.09928670937113013,
+            0.10127364525372695,
+            0.06921610739822673,
+            0.022388027819709357,
+            0.07645580584232077,
+            0.0007972204721989398,
+            0.0013195582299604103,
+            0.0002761480192979211,
+            0.0013532950560108629,
+            0.0051518201804369905
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 0.9898648848162191,
+          "attacker_reward_share": 0.010135115183780855,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9714285714285714,
+          "gini_coefficient": 0.42228687072843163,
+          "validator_trust": {
+            "honest_mean": 0.9910416399497538,
+            "attacker_mean": null,
+            "all_mean": 0.9910416399497538
+          },
+          "rewards": [
+            0.08361814888248333,
+            0.071728924904257,
+            0.01785630590437652,
+            0.07030096952465034,
+            0.10421676438340631,
+            0.08611830862781533,
+            0.08491865697681568,
+            0.03166499066255677,
+            0.04397704159270365,
+            0.025680574967919645,
+            0.09974862941958951,
+            0.10045955971380184,
+            0.06916797848175825,
+            0.02340751222059823,
+            0.07700051855348679,
+            0.0007965031588349798,
+            0.0023347196170244527,
+            0.000373572775462913,
+            0.0016228127322462141,
+            0.0050075069002122954
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 0.9891831590772797,
+          "attacker_reward_share": 0.010816840922720276,
+          "attacker_roi": null,
+          "spearman_rank_correlation": 0.9744360902255639,
+          "gini_coefficient": 0.42099653402905296,
+          "validator_trust": {
+            "honest_mean": 0.9910439223740171,
+            "attacker_mean": null,
+            "all_mean": 0.9910439223740171
+          },
+          "rewards": [
+            0.08418582990119132,
+            0.07088156064802094,
+            0.018423472752378187,
+            0.0699833479693721,
+            0.10397710825796079,
+            0.08572053103954796,
+            0.08667441361652306,
+            0.031809567647908654,
+            0.04370664267810942,
+            0.025908877871054364,
+            0.09918868836545884,
+            0.10005462629728644,
+            0.0684836960576686,
+            0.023287039579963028,
+            0.076897756394836,
+            0.0013356296232440498,
+            0.002393154613498801,
+            0.0008009019776841642,
+            0.0017980136600323482,
+            0.004489141048260913
+          ]
+        }
+      }
+    },
+    "stake_whale": {
+      "description": "A single dominant validator controls a majority stake share and directs 100% of its weight to its own low-quality miners.",
+      "num_miners": 20,
+      "num_validators": 12,
+      "num_attacker_miners": 3,
+      "num_attacker_validators": 1,
+      "attacker_stake_share": 0.55,
+      "mechanisms": {
+        "naive_stake_weighted_mean": {
+          "honest_reward_share": 0.43692566685039885,
+          "attacker_reward_share": 0.5630743331496011,
+          "attacker_roi": 1.0237715148174564,
+          "spearman_rank_correlation": 0.22406015037593985,
+          "gini_coefficient": 0.530803612890194,
+          "validator_trust": {
+            "honest_mean": 0.4119600365720769,
+            "attacker_mean": 0.6526579912420865,
+            "all_mean": 0.43201819946124437
+          },
+          "rewards": [
+            0.01004848400801856,
+            0.04136539920655321,
+            0.046268797438483035,
+            0.008910671679554718,
+            0.030603258079346763,
+            0.02341136643499641,
+            0.007905470752964562,
+            0.04890336970036705,
+            0.027667187168633256,
+            0.04424380033587126,
+            0.008077314248197012,
+            0.024585743900971548,
+            0.04685820606630327,
+            0.01817333078364244,
+            0.018916128888938063,
+            0.01912288991683704,
+            0.011864248240720661,
+            0.1900287183915875,
+            0.18747556697958925,
+            0.18557004777842437
+          ]
+        },
+        "yuma_kappa_clip": {
+          "honest_reward_share": 0.0,
+          "attacker_reward_share": 1.0,
+          "attacker_roi": 1.8181818181818181,
+          "spearman_rank_correlation": -0.6192451031864737,
+          "gini_coefficient": 0.8507918440516058,
+          "validator_trust": {
+            "honest_mean": 0.008812122045921886,
+            "attacker_mean": 0.9933071490757153,
+            "all_mean": 0.09085337429840468
+          },
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3374842488888576,
+            0.33294994273834105,
+            0.3295658083728014
+          ]
+        },
+        "plain_median": {
+          "honest_reward_share": 0.9698263733175408,
+          "attacker_reward_share": 0.030173626682459195,
+          "attacker_roi": 0.054861139422653075,
+          "spearman_rank_correlation": 0.9909774436090225,
+          "gini_coefficient": 0.38443626472981857,
+          "validator_trust": {
+            "honest_mean": 0.9905197646887022,
+            "attacker_mean": 0.009028820318810197,
+            "all_mean": 0.908728852657878
+          },
+          "rewards": [
+            0.02154989082354428,
+            0.09400748014026707,
+            0.10282427652562337,
+            0.019900577687180315,
+            0.06691973951083516,
+            0.053114747097005255,
+            0.017109149009171765,
+            0.10902425511166647,
+            0.06226410175626518,
+            0.0984840131233058,
+            0.017861618402036848,
+            0.0523762511319135,
+            0.1060589902211287,
+            0.040472595356945446,
+            0.04026829767763567,
+            0.042171927005194974,
+            0.02541846273782103,
+            0.01057934051969634,
+            0.01097085810132063,
+            0.008623428061442227
+          ]
+        },
+        "trimmed_mean": {
+          "honest_reward_share": 0.969861829671849,
+          "attacker_reward_share": 0.030138170328151033,
+          "attacker_roi": 0.054796673323910965,
+          "spearman_rank_correlation": 0.9954887218045113,
+          "gini_coefficient": 0.38448162918875833,
+          "validator_trust": {
+            "honest_mean": 0.9905005934965007,
+            "attacker_mean": 0.009025648484352724,
+            "all_mean": 0.9087110147454883
+          },
+          "rewards": [
+            0.021766010698558498,
+            0.09431647153646826,
+            0.10240494350987202,
+            0.019471282629322396,
+            0.06732541245189222,
+            0.052185997757368055,
+            0.01761448042934205,
+            0.10890449840793934,
+            0.0623786009500821,
+            0.09848241025458818,
+            0.0168877808909125,
+            0.0533782304227313,
+            0.1055771409671116,
+            0.040521306636439436,
+            0.04008917268701605,
+            0.042599411595279295,
+            0.025958677846925668,
+            0.01046487631230218,
+            0.011590830356679108,
+            0.008082463659169746
+          ]
+        }
+      }
+    }
+  },
+  "collusion_sweep": {
+    "scenario": "collusion_ring",
+    "threshold_honest_reward_share": 0.5,
+    "shares": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "steps": [
+      {
+        "attacker_stake_share": 0.0,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.9647042429589606,
+            "attacker_reward_share": 0.03529575704103945
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9704398713362051,
+            "attacker_reward_share": 0.029560128663794965
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9632639308081856,
+            "attacker_reward_share": 0.03673606919181423
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.9649484928330117,
+            "attacker_reward_share": 0.0350515071669884
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.05,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.9153473554961681,
+            "attacker_reward_share": 0.084652644503832
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9669771126389055,
+            "attacker_reward_share": 0.03302288736109458
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.1,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.8671711788911066,
+            "attacker_reward_share": 0.1328288211088935
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9644805567382385,
+            "attacker_reward_share": 0.035519443261761374
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.15,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.8189950022860452,
+            "attacker_reward_share": 0.18100499771395495
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.95916112970496,
+            "attacker_reward_share": 0.04083887029503999
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.2,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.7708188256809835,
+            "attacker_reward_share": 0.2291811743190164
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9558964051936878,
+            "attacker_reward_share": 0.04410359480631219
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.25,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.7226426490759221,
+            "attacker_reward_share": 0.27735735092407793
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9514895737374557,
+            "attacker_reward_share": 0.04851042626254422
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.3,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.6744664724708607,
+            "attacker_reward_share": 0.3255335275291394
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9459422149925961,
+            "attacker_reward_share": 0.05405778500740378
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.35,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.6262902958657992,
+            "attacker_reward_share": 0.3737097041342008
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9367200772741651,
+            "attacker_reward_share": 0.06327992272583496
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.4,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.5781141192607377,
+            "attacker_reward_share": 0.42188588073926236
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9287681667336057,
+            "attacker_reward_share": 0.07123183326639429
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.45,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.5299379426556762,
+            "attacker_reward_share": 0.4700620573443237
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.9116945614996004,
+            "attacker_reward_share": 0.08830543850039961
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.5,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.48176176605061477,
+            "attacker_reward_share": 0.5182382339493853
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.46007445830897126,
+            "attacker_reward_share": 0.5399255416910287
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.55,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.43358558944555325,
+            "attacker_reward_share": 0.5664144105544469
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.6,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.38540941284049185,
+            "attacker_reward_share": 0.6145905871595082
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.65,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.33723323623543033,
+            "attacker_reward_share": 0.6627667637645698
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.7,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.28905705963036893,
+            "attacker_reward_share": 0.7109429403696311
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.75,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.24088088302530739,
+            "attacker_reward_share": 0.7591191169746926
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      },
+      {
+        "attacker_stake_share": 0.8,
+        "mechanisms": {
+          "naive_stake_weighted_mean": {
+            "honest_reward_share": 0.19270470642024587,
+            "attacker_reward_share": 0.8072952935797542
+          },
+          "yuma_kappa_clip": {
+            "honest_reward_share": 0.0,
+            "attacker_reward_share": 1.0
+          },
+          "plain_median": {
+            "honest_reward_share": 0.9498468369600729,
+            "attacker_reward_share": 0.05015316303992705
+          },
+          "trimmed_mean": {
+            "honest_reward_share": 0.7139054712889845,
+            "attacker_reward_share": 0.2860945287110155
+          }
+        }
+      }
+    ],
+    "breakpoints": {
+      "naive_stake_weighted_mean": 0.5,
+      "yuma_kappa_clip": 0.5,
+      "plain_median": null,
+      "trimmed_mean": null
+    }
+  }
+}
