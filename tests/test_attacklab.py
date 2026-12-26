@@ -6,6 +6,7 @@ import json
 import re
 import unittest
 
+from yuma_attacklab.epochs import run_epoch_scenario, run_epoch_suite
 from yuma_attacklab.report import render_html_report
 from yuma_attacklab.sim import (
     DEFAULT_KAPPA,
@@ -252,6 +253,78 @@ class TestV2FindingsLocked(unittest.TestCase):
             copy_mech["validator_trust"]["attacker_mean"],
             copy_mech["validator_trust"]["honest_mean"],
         )
+
+
+class TestMultiEpoch(unittest.TestCase):
+    """v3: bond-EMA dynamics lock the headline multi-epoch findings."""
+
+    def test_ramp_capture_at_kappa_crossing(self) -> None:
+        s = run_epoch_scenario("collusion_ramp", epochs=100, seed=42)
+        # Capture lands exactly when attacker stake crosses 1-kappa=0.5,
+        # not earlier: bonds do not slow miner-side capture.
+        self.assertEqual(s["time_to_capture_epoch"], 81)
+        before = s["series"][79]
+        at = s["series"][80]
+        self.assertGreater(before["honest_reward_share"], 0.8)
+        self.assertEqual(at["honest_reward_share"], 0.0)
+        # Attacker dividends flip in the same epoch as incentive capture.
+        self.assertLess(before["attacker_dividend_share"], 0.1)
+        self.assertGreater(at["attacker_dividend_share"], 0.7)
+
+    def test_sudden_vs_ramp_cumulative(self) -> None:
+        ramp = run_epoch_scenario("collusion_ramp", epochs=100, seed=42)
+        sudden = run_epoch_scenario("collusion_sudden", epochs=100, seed=42)
+        self.assertEqual(sudden["time_to_capture_epoch"], 1)
+        self.assertLess(
+            ramp["cumulative_attacker_reward_share"],
+            sudden["cumulative_attacker_reward_share"],
+        )
+        self.assertAlmostEqual(
+            sudden["cumulative_attacker_reward_share"], 1.0, places=6)
+
+    def test_weight_copying_dividends_track_stake(self) -> None:
+        s = run_epoch_scenario("weight_copying_epochs", epochs=100, seed=42)
+        self.assertIsNone(s["time_to_capture_epoch"])
+        # Copiers hold 30% stake and keep ~30% of dividends: bond EMA
+        # does not penalize copying in this model.
+        self.assertGreater(s["cumulative_attacker_dividend_share"], 0.29)
+        self.assertLess(s["cumulative_attacker_dividend_share"], 0.32)
+        self.assertGreater(s["final"]["attacker_bond_share"], 0.30)
+
+    def test_whale_exit_miner_recovers_before_dividends(self) -> None:
+        s = run_epoch_scenario("whale_capture_exit", epochs=100, seed=42)
+        pre = s["series"][24]["honest_dividend_share"]
+        exit_epoch = s["series"][75]
+        # Miner incentive recovers immediately on exit...
+        self.assertGreater(exit_epoch["honest_reward_share"], 0.9)
+        # ...but honest dividends lag pre-capture levels (bond rebuild).
+        self.assertLess(exit_epoch["honest_dividend_share"], pre - 0.05)
+        self.assertAlmostEqual(
+            s["series"][99]["honest_dividend_share"], pre, delta=0.02)
+
+    def test_liquid_alpha_speeds_dividend_recovery(self) -> None:
+        flat = run_epoch_scenario("whale_capture_exit", epochs=100, seed=42)
+        liquid = run_epoch_scenario(
+            "whale_capture_exit", epochs=100, seed=42, liquid_alpha=True)
+        self.assertGreater(
+            liquid["series"][75]["honest_dividend_share"],
+            flat["series"][75]["honest_dividend_share"] + 0.05,
+        )
+        # Miner-side capture timing is identical: alpha only moves bonds.
+        self.assertEqual(
+            liquid["time_to_capture_epoch"], flat["time_to_capture_epoch"])
+
+    def test_epoch_suite_deterministic_and_shaped(self) -> None:
+        a = run_epoch_suite(epochs=20, seed=7)
+        b = run_epoch_suite(epochs=20, seed=7)
+        self.assertEqual(a["meta"]["version"], "3.0.0")
+        self.assertEqual(a["meta"]["bond_alpha"], 0.1)
+        for name, s in a["scenarios"].items():
+            self.assertEqual(len(s["series"]), 20)
+            self.assertEqual(
+                s["cumulative_honest_reward_share"],
+                b["scenarios"][name]["cumulative_honest_reward_share"],
+            )
 
 
 if __name__ == "__main__":

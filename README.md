@@ -4,9 +4,6 @@
 
 It models a population of miners with ground-truth quality and stake-weighted validators, runs six adversarial scenarios across four aggregation mechanisms, sweeps attacker stake share to locate the exact breakpoint where honest miners lose majority rewards, and outputs both machine-readable JSON (`results.json`) and a self-contained static HTML/SVG report (`report.html`).
 
-
-> **Hackathon entry:** 2026 Bittensor Global Hackathon, Track 2 — Developer Tools & Infrastructure. Pitch: [`pitch/PITCH.md`](pitch/PITCH.md) · Deck: [`pitch/pitch-deck.html`](pitch/pitch-deck.html) · Interactive dashboard: [`dashboard.html`](dashboard.html) · Sample report: [`report.html`](report.html)
-
 ---
 
 ## Quickstart
@@ -35,6 +32,15 @@ python3 -m yuma_attacklab run \
   --kappa 0.5 \
   --out-json results.json \
   --out-html report.html
+```
+
+Run the multi-epoch bond-EMA dynamics (v3): validator bonds, dividends, and
+miner incentive over repeated epochs under dynamic attacks:
+
+```bash
+python3 -m yuma_attacklab epochs --epochs 100            # flat bond alpha 0.1
+python3 -m yuma_attacklab epochs --liquid-alpha          # liquid-alpha rates
+python3 -m yuma_attacklab epochs --scenario collusion_ramp --epochs 200
 ```
 
 Generate the interactive slider dashboard (attacker stake 0–80%, kappa 0.30–0.70,
@@ -192,10 +198,64 @@ Headline conclusions are not a single-seed artifact (attacker reward share unles
 
 ---
 
+## Multi-Epoch Dynamics (v3)
+
+The single-step engine answers "what breaks at what stake share". The `epochs`
+mode answers "what happens over time": validator bonds evolve as an
+exponential moving average, and validator dividends plus miner incentive are
+tracked per epoch (tempo; official default 360 blocks, ~72 minutes).
+
+Model, grounded in the official Bittensor docs (checked 26 Dec 2026):
+
+- Bonds EMA `B(t) = alpha * dB + (1 - alpha) * B(t-1)`, flat
+  `alpha = 1 - bonds_moving_avg / 1,000,000`; default `bonds_moving_avg`
+  900,000 gives alpha = 0.1 per epoch
+  (https://www.bittensor.com/docs/hyperparameters/bonds-moving-avg).
+- `bonds_penalty` default 1: bonds accrue only from consensus-clipped
+  weights (https://www.bittensor.com/docs/hyperparameters/bonds-penalty).
+- Optional `--liquid-alpha`: per-pair rate
+  `alpha_low + sigmoid(10 * (diff - 0.5)) * (alpha_high - alpha_low)` with
+  official defaults alpha_low 0.7, alpha_high 0.9
+  (https://www.bittensor.com/docs/hyperparameters/liquid-alpha-enabled).
+- Validator dividend share is proportional to
+  `stake_i * sum_j B_ij * I_j` (I = normalized miner incentive); instant
+  bonds `dB` are the clipped weights themselves. This is a simplification,
+  stated plainly - not exact chain arithmetic.
+
+Dynamic scenarios: `weight_copying_epochs` (copiers at 30% stake),
+`collusion_ramp` (attacker stake 10% -> 60% linearly), `collusion_sudden`
+(60% from epoch 1), `whale_capture_exit` (55% whale captures for the middle
+half of the run, then exits).
+
+Headline results (100 epochs, seed 42, kappa 0.50, alpha 0.1; capture epoch
+and copier dividends stable across seeds 1/7/42/123/999):
+
+| Scenario | Capture epoch | Cum. attacker reward | Cum. attacker dividends | Final honest share |
+|---|---:|---:|---:|---:|
+| weight_copying_epochs | - | n/a | 0.3048 | 1.0000 |
+| collusion_ramp | 81 | 0.2533 | 0.1935 | 0.0000 |
+| collusion_sudden | 1 | 1.0000 | 0.9739 | 0.0000 |
+| whale_capture_exit | 26 | 0.5109 | 0.6078 | 0.9771 |
+
+Findings: (1) bonds do not slow miner-side capture - the ramp falls off the
+cliff in the exact epoch attacker stake crosses 1 - kappa (honest share
+88.4% -> 0.0%, epochs 80 -> 81), and attacker dividends flip 2.8% -> 79.5%
+in that same epoch; (2) weight-copiers keep dividend share ~= stake share
+(30.5% vs 30%) and 34.1% of bond mass - the bond EMA does not penalize
+copying, and neither does liquid alpha in this model; (3) recovery after a
+whale exit is asymmetric - honest miner share recovers instantly (97.6%)
+while honest dividends lag (63.3% vs 76.4% pre-capture, ~14 epochs to
+rebuild at alpha 0.1; liquid alpha closes most of the lag immediately,
+75.5%, but does not change capture timing).
+Sensitivity: capture epoch is invariant to bond alpha (81 at alpha 0.1, 0.01, and 0.001 - miner incentive never reads bonds), and smaller alpha shrinks both the dividend flip at capture (79.5% -> 63.1%) and the post-exit dividend lag, because bonds move less during capture in the first place. Try `--bond-alpha 0.01`.
+
+
+---
+
 ## Disclosure
 
 - **Hackathon build**: All code and documentation in this package were newly written for the 2026 Bittensor Global Hackathon (Track 2: Developer Tools & Infrastructure).
-- **Simplified model**: `yuma_attacklab` implements a simplified, single-step model of Yuma Consensus (stake-weighted \(\kappa\)-median consensus, upward clipping, and sigmoid trust). It is **not** an exact Bittensor chain implementation and omits on-chain features such as bond EMA, liquid alpha, commit-reveal weights, immunity periods, and subtensor fixed-point arithmetic.
+- **Simplified model**: `yuma_attacklab` implements a simplified model of Yuma Consensus (stake-weighted \(\kappa\)-median consensus, upward clipping, sigmoid trust, and - v3 - multi-epoch bond EMA with optional liquid alpha at official default parameters). It is **not** an exact Bittensor chain implementation: instant bonds are the clipped weights, dividends are stake times bond-weighted incentive, and it omits commit-reveal delays, immunity periods, deregistration, alpha-price/emission splits, and subtensor fixed-point arithmetic.
 - **Offline & zero-dependency**: Uses only the Python standard library. Performs no chain RPC calls, no network access, and requires no API keys or credentials.
 - **Author**: AKAS
 - **License**: MIT (see `LICENSE`).

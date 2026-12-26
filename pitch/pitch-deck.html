@@ -96,11 +96,21 @@ Kappa-majority capture is the price of majority-stake consensus — budget for i
 </section>
 
 <section class="slide">
+<h2>v3: 100 epochs of <span class="gold">bond EMA</span></h2>
+<ul>
+<li><b>Bonds don't slow capture</b> — slow ramp falls off the cliff the exact epoch stake crosses 1−kappa: honest 88.4% → 0.0% (epochs 80→81, all five seeds)</li>
+<li><b>Dividends flip at capture</b> — attacker dividend share 2.8% → 79.5% in one epoch, 97.0% by epoch 100</li>
+<li><b>Copying survives bonds</b> — copiers at 30% stake keep 30.5% of dividends, 34.1% of bond mass; liquid alpha doesn't penalize them here</li>
+<li><b>Recovery is asymmetric</b> — whale exits, miners recover instantly (97.6%), honest dividends lag ~14 epochs at alpha 0.1; liquid alpha closes the lag, not the capture</li>
+</ul>
+<p class="mut" style="margin-top:20px">Official defaults: bonds_moving_avg 900,000 → alpha 0.1 · bonds_penalty 1 · liquid alpha 0.7–0.9. <code>python3 -m yuma_attacklab epochs --epochs 100</code></p>
+</section>
+
+<section class="slide">
 <h2>Run it. Break it. Ship safer.</h2>
 <p><code>python3 -m yuma_attacklab run --scenario all</code></p>
-<p style="margin-top:16px"><code>python3 -m yuma_attacklab dashboard</code> &nbsp;·&nbsp; <code>python3 -m unittest discover -s tests -v</code></p>
-<p class="mut" style="margin-top:30px;max-width:980px">Disclosure: newly written during this hackathon. Simplified single-step Yuma model — stake-weighted kappa-median,
-upward clipping, sigmoid trust; not an exact chain implementation (no bond EMA, liquid alpha, commit-reveal, immunity).
+<p style="margin-top:16px"><code>python3 -m yuma_attacklab epochs --epochs 100</code> &nbsp;·&nbsp; <code>python3 -m yuma_attacklab dashboard</code> &nbsp;·&nbsp; <code>python3 -m unittest discover -s tests -v</code></p>
+<p class="mut" style="margin-top:30px;max-width:980px">Disclosure: newly written during this hackathon. Simplified Yuma model — stake-weighted kappa-median, upward clipping, sigmoid trust, multi-epoch bond EMA + liquid alpha at official defaults; not an exact chain implementation (no commit-reveal, immunity, emission split).
 Findings are model properties under stated parameters, verified across five seeds. MIT · AKAS.</p>
 </section>
 

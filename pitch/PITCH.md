@@ -4,7 +4,7 @@
 
 **Track:** Developer Tools & Infrastructure (Track 2)
 **Author:** AKAS
-**Status:** Working prototype. Python standard library only, zero dependencies, zero network calls, deterministic seeds, 16/16 unit tests passing.
+**Status:** Working prototype. Python standard library only, zero dependencies, zero network calls, deterministic seeds, 22/22 unit tests passing.
 
 ---
 
@@ -35,7 +35,7 @@ Four mechanisms compared head-to-head:
 
 Metrics per scenario and mechanism: honest reward share, attacker reward share, attacker ROI (reward share per unit of attacker stake), Spearman rank correlation between rewards and true miner quality, Gini coefficient, and validator trust.
 
-Outputs: machine-readable JSON (plus a programmatic `run_simulation()` Python API returning the same dict, for CI assertions), a self-contained HTML/SVG report, and an interactive slider dashboard (attacker stake 0–80% on a 1% grid, kappa 0.30–0.70 on a labeled 0.05 nearest-grid, collusion/Sybil/whale) where every plotted point is precomputed by the same Python simulation — the browser only renders, it never invents numbers. Scope, stated plainly: this is a single-step aggregation-layer stress test. It isolates how the aggregation rule itself behaves under attack; it does not forecast multi-epoch emission dynamics.
+Outputs: machine-readable JSON (plus a programmatic `run_simulation()` Python API returning the same dict, for CI assertions), a self-contained HTML/SVG report, and an interactive slider dashboard (attacker stake 0–80% on a 1% grid, kappa 0.30–0.70 on a labeled 0.05 nearest-grid, collusion/Sybil/whale) where every plotted point is precomputed by the same Python simulation — the browser only renders, it never invents numbers. Version 3.0.0 adds a multi-epoch mode (`epochs` subcommand): validator bonds evolve as the documented EMA (flat alpha = 0.1 from the default `bonds_moving_avg` 900,000, `bonds_penalty` 1 so bonds accrue from clipped weights; optional liquid-alpha per-pair rates 0.7-0.9), validator dividends and miner incentive are tracked per epoch (tempo), and three dynamic attacks run over 100 epochs. Scope, stated plainly: this is an aggregation-plus-bonds stress test, still not an emissions forecaster (no alpha price, emission split, commit-reveal delay, or immunity period).
 
 ## Key findings (seed 42, kappa 0.50, 20 miners, 12 validators)
 
@@ -50,6 +50,15 @@ Outputs: machine-readable JSON (plus a programmatic `run_simulation()` Python AP
 Scale check at **256 miners / 64 validators** (seed 42, full run ≈ 4 seconds): collusion attacker share **37.02%** naive vs **5.41%** kappa-clip; Sybil **36.79%** vs **14.27%**; whale honest share **0.00%** under Yuma; copier trust **0.9928** still above honest **0.9908**. The findings are not small-population artifacts, and a unit test locks the directions at that scale.
 
 These are not single-seed artifacts. Across seeds 1, 7, 42, 123, 999: collusion attacker share stays **37.0–37.5%** under naive mean vs **5.0–6.6%** under kappa-clip; Sybil attacker share stays **36.0–37.8%** vs **12.8–15.7%**; whale honest share under Yuma is **0.00%** on every seed; honest-baseline Spearman under Yuma stays **0.991–0.996**.
+
+## Multi-epoch findings (v3, 100 epochs, seed 42, kappa 0.50, bond alpha 0.1)
+
+- **Bonds do not slow miner-side capture.** In a slow collusion ramp (attacker stake 10% -> 60% linearly over 100 epochs), honest reward share holds at **88.4%** in epoch 80 and falls to **0.0%** in epoch 81, exactly when attacker stake crosses 1 - kappa = 50% (capture epoch 81 on all five seeds tested). The bond EMA never gets a vote on miner incentive; the cliff is a stake-threshold event, not a dynamics event. A sudden 60% attack captures in epoch 1 and extracts **100%** cumulative attacker share vs **25.3%** for the ramp - the ramp's only protection is the time spent below threshold.
+- **Attacker dividends flip in the capture epoch, then compound.** Ramp attacker dividend share jumps **2.8% -> 79.5%** between epochs 80 and 81 (existing bonds on attacker miners suddenly sit on 100% of incentive), then the EMA builds it to **97.0%** by epoch 100. Waiting for dividend signals to detect capture means detecting it after it happened.
+- **Weight-copying survives the bond EMA.** Copiers holding 30% stake keep **30.5%** cumulative dividend share over 100 epochs (30.4-30.5% across five seeds) and **34.1%** of bond mass: copying the leader's clipped weights accrues bonds exactly like honest evaluation. Liquid-alpha mode does not penalize them in this model either (30.5%), because copied weights sit at consensus where deviation is near zero.
+- **Recovery is asymmetric.** When a 55% whale captures for 50 epochs and then exits, honest miner share recovers instantly (**97.6%** in the exit epoch) but honest validator dividends recover from **63.3%** vs **76.4%** pre-capture, taking roughly 14 epochs to rebuild under flat alpha 0.1. Liquid alpha (0.7-0.9) closes most of that lag immediately (**75.5%** in the exit epoch) - it speeds dividend recovery, but capture timing is identical, so it is a recovery tool, not a capture defense.
+
+Sensitivity: capture epoch is invariant to bond alpha (81 at alpha 0.1, 0.01, and 0.001 - miner incentive never reads bonds), and smaller alpha shrinks both the dividend flip at capture (79.5% -> 63.1%) and the post-exit dividend lag, because bonds move less during capture in the first place. Try `--bond-alpha 0.01`.
 
 ## Why Bittensor, why this track
 
@@ -68,8 +77,8 @@ The users are subnet designers and validator operators preparing a launch or a m
 
 ## Roadmap
 
-- **Now (hackathon):** six scenarios, four mechanisms, breakpoint sweep, slider dashboard, multi-seed + subnet-scale stability checks, 16 unit tests including known-answer consensus and cliff tests.
-- **Next:** kappa × stake heatmap export, validator-count (Sybil UID) sweep for stake-blind mechanisms, commit-reveal and bond-EMA approximations, per-archetype scenario packs.
+- **Now (hackathon):** six scenarios, four mechanisms, breakpoint sweep, slider dashboard, multi-epoch bond-EMA dynamics with liquid-alpha mode, multi-seed + subnet-scale stability checks, 22 unit tests including known-answer consensus, cliff, and capture-epoch tests.
+- **Next:** kappa × stake heatmap export, validator-count (Sybil UID) sweep for stake-blind mechanisms, commit-reveal delay modeling, per-archetype scenario packs.
 - **Later:** import a real subnet's weight matrix and replay it against counterfactual attacker stake; CI gate; hosted large-grid sweeps.
 
 ## Run it
@@ -80,11 +89,13 @@ Requires Python 3.10+. No pip install, no API keys, no network.
 python3 -m yuma_attacklab run --scenario all   # JSON + HTML report
 python3 -m yuma_attacklab dashboard            # interactive slider dashboard
 python3 -m yuma_attacklab run --scenario all --miners 256 --validators 64
-python3 -m unittest discover -s tests -v       # 16 tests
+python3 -m yuma_attacklab epochs --epochs 100  # multi-epoch bond-EMA dynamics
+python3 -m yuma_attacklab epochs --liquid-alpha
+python3 -m unittest discover -s tests -v       # 22 tests
 ```
 
 ## Disclosure
 
-All code and documentation were newly written during the 2026 Bittensor Global Hackathon. The simulator implements a **simplified, single-step model** of Yuma Consensus (stake-weighted kappa-median consensus, upward clipping, sigmoid trust). It is **not** an exact Bittensor chain implementation and omits bond EMA, liquid alpha, commit-reveal weights, immunity periods, and subtensor fixed-point arithmetic. Findings are properties of this model under the stated population parameters (20 miners, 12 validators, seeded quality/noise distributions), verified across five seeds — they are design guidance, not measurements of any live subnet. Validator trust is a diagnostic only and is not comparable across mechanisms, because each mechanism defines validator agreement differently.
+All code and documentation were newly written during the 2026 Bittensor Global Hackathon. The simulator implements a **simplified model** of Yuma Consensus: stake-weighted kappa-median consensus, upward clipping, sigmoid trust, plus (v3) multi-epoch validator bonds as the documented EMA (default `bonds_moving_avg` 900,000 -> alpha 0.1, `bonds_penalty` 1) with optional liquid-alpha rates (alpha_low 0.7, alpha_high 0.9, steepness slope 10), grounded in the official Bittensor docs. It is **not** an exact Bittensor chain implementation: instant bonds are the clipped weights themselves, dividends are stake times bond-weighted incentive, and it omits commit-reveal delays, immunity periods, deregistration, alpha-price/emission splits, and subtensor fixed-point arithmetic. Findings are properties of this model under the stated population parameters (20 miners, 12 validators, seeded quality/noise distributions), verified across five seeds — they are design guidance, not measurements of any live subnet. Validator trust is a diagnostic only and is not comparable across mechanisms, because each mechanism defines validator agreement differently.
 
 **License:** MIT. **Author:** AKAS.

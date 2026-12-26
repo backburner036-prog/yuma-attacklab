@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .dashboard import render_dashboard_html
+from .epochs import DEFAULT_EPOCHS, DYNAMIC_SCENARIOS, run_epoch_scenario, run_epoch_suite
 from .report import render_html_report
 from .sim import (
     DEFAULT_KAPPA,
@@ -132,6 +133,24 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Deterministic RNG seed (default: {DEFAULT_SEED}).")
     dash_parser.add_argument("--out", default="dashboard.html",
         help="Path for dashboard HTML output (default: dashboard.html).")
+    ep = subparsers.add_parser(
+        "epochs",
+        help="Run multi-epoch bond-EMA dynamics (v3) and write JSON.",
+    )
+    ep.add_argument("--scenario", default="all",
+        choices=("all", *DYNAMIC_SCENARIOS),
+        help="Dynamic scenario, or 'all' (default: all).")
+    ep.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS,
+        help=f"Number of epochs/tempos (default: {DEFAULT_EPOCHS}).")
+    ep.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    ep.add_argument("--kappa", type=float, default=DEFAULT_KAPPA)
+    ep.add_argument("--miners", type=int, default=DEFAULT_NUM_MINERS)
+    ep.add_argument("--validators", type=int, default=DEFAULT_NUM_VALIDATORS)
+    ep.add_argument("--bond-alpha", type=float, default=0.1,
+        help="Flat bonds EMA rate (default 0.1 = bonds_moving_avg 900000).")
+    ep.add_argument("--liquid-alpha", action="store_true",
+        help="Use liquid-alpha per-pair EMA rates (alpha_low 0.7, alpha_high 0.9).")
+    ep.add_argument("--out-json", default="epochs.json")
     return parser
 
 
@@ -163,6 +182,52 @@ def main(argv: list[str] | None = None) -> int:
 
         _print_summary(results)
         print(f"\nWrote {out_json} and {out_html}")
+        return 0
+
+    if args.command == "epochs":
+        if not (0.0 < args.kappa <= 1.0):
+            parser.error("--kappa must be in the interval (0, 1].")
+        if args.epochs < 1 or args.miners < 6 or args.validators < 3:
+            parser.error("--epochs >= 1, --miners >= 6, --validators >= 3 required.")
+        if not (0.0 < args.bond_alpha <= 1.0):
+            parser.error("--bond-alpha must be in (0, 1].")
+        if args.scenario == "all":
+            results = run_epoch_suite(
+                epochs=args.epochs, seed=args.seed, kappa=args.kappa,
+                n_miners=args.miners, n_validators=args.validators,
+                bond_alpha=args.bond_alpha, liquid_alpha=args.liquid_alpha)
+            scenarios = results["scenarios"]
+        else:
+            one = run_epoch_scenario(
+                args.scenario, epochs=args.epochs, seed=args.seed,
+                kappa=args.kappa, n_miners=args.miners,
+                n_validators=args.validators, bond_alpha=args.bond_alpha,
+                liquid_alpha=args.liquid_alpha)
+            results = {"meta": {"tool": "yuma_attacklab", "version": "3.0.0",
+                                "mode": "multi_epoch", "seed": args.seed,
+                                "epochs": args.epochs},
+                       "scenarios": {args.scenario: one}}
+            scenarios = results["scenarios"]
+        out_json = Path(args.out_json)
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+        out_json.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+        print(f"Yuma AttackLab v3.0.0 multi-epoch | seed={args.seed} "
+              f"| epochs={args.epochs} | kappa={args.kappa:.2f} "
+              f"| bond_alpha={args.bond_alpha} | liquid_alpha={args.liquid_alpha}")
+        print("-" * 104)
+        print(f"{'Scenario':<24} {'Capture':>8} {'CumHon':>8} {'CumAtt':>8} "
+              f"{'CumAttDiv':>10} {'FinalHon':>9} {'FinalAttDiv':>12} {'FinalAttBond':>13}")
+        for name, s in scenarios.items():
+            f = s["final"]
+            cap = s["time_to_capture_epoch"]
+            print(f"{name:<24} {cap if cap is not None else '-':>8} "
+                  f"{s['cumulative_honest_reward_share']:>8.4f} "
+                  f"{_fmt(s['cumulative_attacker_reward_share'], 4):>8} "
+                  f"{s['cumulative_attacker_dividend_share']:>10.4f} "
+                  f"{f['honest_reward_share']:>9.4f} "
+                  f"{f['attacker_dividend_share']:>12.4f} "
+                  f"{f['attacker_bond_share']:>13.4f}")
+        print(f"\nWrote {out_json}")
         return 0
 
     if args.command == "dashboard":

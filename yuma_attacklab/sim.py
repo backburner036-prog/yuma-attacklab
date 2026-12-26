@@ -645,7 +645,7 @@ def run_simulation(
     return {
         "meta": {
             "tool": "yuma_attacklab",
-            "version": "2.0.0",
+            "version": "3.0.0",
             "seed": seed,
             "kappa": kappa,
             "num_miners": n_miners,

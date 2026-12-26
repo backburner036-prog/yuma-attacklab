@@ -1,7 +1,7 @@
 {
   "meta": {
     "tool": "yuma_attacklab",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "seed": 42,
     "kappa": 0.5,
     "num_miners": 20,

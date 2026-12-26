@@ -1,5 +1,6 @@
 """Yuma AttackLab: simplified Yuma Consensus incentive attack simulator."""
 
+from .epochs import DYNAMIC_SCENARIOS, run_epoch_scenario, run_epoch_suite
 from .sim import (
     DEFAULT_KAPPA,
     DEFAULT_SEED,
@@ -22,6 +23,9 @@ __all__ = [
     "run_scenario",
     "run_simulation",
     "yuma_kappa_clip",
+    "DYNAMIC_SCENARIOS",
+    "run_epoch_scenario",
+    "run_epoch_suite",
 ]
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"
