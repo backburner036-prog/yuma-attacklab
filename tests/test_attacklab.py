@@ -317,7 +317,7 @@ class TestMultiEpoch(unittest.TestCase):
     def test_epoch_suite_deterministic_and_shaped(self) -> None:
         a = run_epoch_suite(epochs=20, seed=7)
         b = run_epoch_suite(epochs=20, seed=7)
-        self.assertEqual(a["meta"]["version"], "3.0.0")
+        self.assertEqual(a["meta"]["version"], "4.0.0")
         self.assertEqual(a["meta"]["bond_alpha"], 0.1)
         for name, s in a["scenarios"].items():
             self.assertEqual(len(s["series"]), 20)
@@ -325,6 +325,54 @@ class TestMultiEpoch(unittest.TestCase):
                 s["cumulative_honest_reward_share"],
                 b["scenarios"][name]["cumulative_honest_reward_share"],
             )
+
+
+class TestV4CommitRevealImmunity(unittest.TestCase):
+    def test_commit_reveal_taxes_copier_after_shock(self) -> None:
+        base = run_epoch_scenario(
+            "weight_copying_epochs", seed=42, quality_shock_epoch=50)
+        d1 = run_epoch_scenario(
+            "weight_copying_epochs", seed=42, quality_shock_epoch=50,
+            commit_reveal_delay=1)
+        d5 = run_epoch_scenario(
+            "weight_copying_epochs", seed=42, quality_shock_epoch=50,
+            commit_reveal_delay=5)
+        self.assertAlmostEqual(
+            base["cumulative_attacker_dividend_share"], 0.3048, places=3)
+        self.assertLess(
+            d1["cumulative_attacker_dividend_share"],
+            base["cumulative_attacker_dividend_share"])
+        self.assertLess(
+            d5["cumulative_attacker_dividend_share"],
+            d1["cumulative_attacker_dividend_share"])
+
+    def test_commit_reveal_does_not_delay_ramp_capture(self) -> None:
+        for delay in (0, 1, 5):
+            run = run_epoch_scenario(
+                "collusion_ramp", seed=42, commit_reveal_delay=delay)
+            self.assertEqual(run["time_to_capture_epoch"], 81)
+
+    def test_immunity_pruning_blocks_ramp_but_churns_honest(self) -> None:
+        run = run_epoch_scenario(
+            "collusion_ramp", seed=42, immunity_epochs=11, prune_interval=5)
+        self.assertIsNone(run["time_to_capture_epoch"])
+        self.assertGreater(run["cumulative_honest_reward_share"], 0.99)
+        self.assertEqual(run["deregistered"]["attacker"], 4)
+        self.assertEqual(run["deregistered"]["honest"], 15)
+
+    def test_v4_defaults_preserve_v3_numbers(self) -> None:
+        run = run_epoch_scenario("collusion_ramp", seed=42)
+        self.assertEqual(run["time_to_capture_epoch"], 81)
+        self.assertEqual(run["deregistered"]["honest"], 0)
+        self.assertAlmostEqual(
+            run["cumulative_attacker_reward_share"], 0.253, places=2)
+
+    def test_dashboard_has_epoch_chart_no_external_urls(self) -> None:
+        from yuma_attacklab.dashboard import render_dashboard_html
+        html = render_dashboard_html(seed=42)
+        self.assertIn("capture epoch 81", html)
+        self.assertNotIn("http://", html)
+        self.assertNotIn("https://", html)
 
 
 if __name__ == "__main__":

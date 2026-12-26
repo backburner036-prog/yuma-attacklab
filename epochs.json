@@ -1,7 +1,7 @@
 {
   "meta": {
     "tool": "yuma_attacklab",
-    "version": "3.0.0",
+    "version": "4.0.0",
     "mode": "multi_epoch",
     "seed": 42,
     "kappa": 0.5,
@@ -11,6 +11,10 @@
     "bond_alpha": 0.1,
     "bonds_penalty": 1.0,
     "liquid_alpha": false,
+    "commit_reveal_delay": 0,
+    "quality_shock_epoch": null,
+    "immunity_epochs": 0,
+    "prune_interval": 0,
     "num_miners": 20,
     "num_validators": 12
   },
@@ -32,6 +36,15 @@
       "cumulative_attacker_reward_share": null,
       "cumulative_attacker_dividend_share": 0.3048060003570228,
       "cumulative_honest_dividend_share": 0.6951939996429772,
+      "commit_reveal_delay": 0,
+      "quality_shock_epoch": null,
+      "immunity_epochs": 0,
+      "prune_interval": 0,
+      "deregistered": {
+        "honest": 0,
+        "attacker": 0,
+        "immune_fallback": 0
+      },
       "final": {
         "epoch": 100,
         "attacker_stake_share": 0.3,
@@ -42,7 +55,9 @@
         "attacker_bond_share": 0.34102500062938285,
         "honest_bond_share": 0.6589749993706171,
         "honest_trust_mean": 0.9906171729849259,
-        "attacker_trust_mean": 0.9933071490757153
+        "attacker_trust_mean": 0.9933071490757153,
+        "deregistered_honest": 0,
+        "deregistered_attacker": 0
       },
       "series": [
         {
@@ -55,7 +70,9 @@
           "attacker_bond_share": 0.33981513581337275,
           "honest_bond_share": 0.6601848641866271,
           "honest_trust_mean": 0.9910463497390264,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 2,
@@ -67,7 +84,9 @@
           "attacker_bond_share": 0.34081791046697774,
           "honest_bond_share": 0.6591820895330222,
           "honest_trust_mean": 0.9902608236158968,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 3,
@@ -79,7 +98,9 @@
           "attacker_bond_share": 0.3409814515231174,
           "honest_bond_share": 0.6590185484768827,
           "honest_trust_mean": 0.9904593884965273,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 4,
@@ -91,7 +112,9 @@
           "attacker_bond_share": 0.34116319895036823,
           "honest_bond_share": 0.6588368010496319,
           "honest_trust_mean": 0.9903215718209925,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 5,
@@ -103,7 +126,9 @@
           "attacker_bond_share": 0.34097271918743144,
           "honest_bond_share": 0.6590272808125686,
           "honest_trust_mean": 0.9908100578046906,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 6,
@@ -115,7 +140,9 @@
           "attacker_bond_share": 0.3408892325694349,
           "honest_bond_share": 0.6591107674305651,
           "honest_trust_mean": 0.9907371501778016,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 7,
@@ -127,7 +154,9 @@
           "attacker_bond_share": 0.3410092148039134,
           "honest_bond_share": 0.6589907851960866,
           "honest_trust_mean": 0.9903244855016348,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 8,
@@ -139,7 +168,9 @@
           "attacker_bond_share": 0.3409607181266687,
           "honest_bond_share": 0.6590392818733313,
           "honest_trust_mean": 0.9906825828185395,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 9,
@@ -151,7 +182,9 @@
           "attacker_bond_share": 0.3409607983209487,
           "honest_bond_share": 0.6590392016790514,
           "honest_trust_mean": 0.9905922114940441,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 10,
@@ -163,7 +196,9 @@
           "attacker_bond_share": 0.3409117682087048,
           "honest_bond_share": 0.6590882317912952,
           "honest_trust_mean": 0.9907083027760611,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 11,
@@ -175,7 +210,9 @@
           "attacker_bond_share": 0.34080833960944823,
           "honest_bond_share": 0.6591916603905518,
           "honest_trust_mean": 0.9908933200484202,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 12,
@@ -187,7 +224,9 @@
           "attacker_bond_share": 0.3408881584577669,
           "honest_bond_share": 0.6591118415422332,
           "honest_trust_mean": 0.9904121181046128,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 13,
@@ -199,7 +238,9 @@
           "attacker_bond_share": 0.3408371971028646,
           "honest_bond_share": 0.6591628028971354,
           "honest_trust_mean": 0.9907714828224663,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 14,
@@ -211,7 +252,9 @@
           "attacker_bond_share": 0.34092452538575607,
           "honest_bond_share": 0.6590754746142439,
           "honest_trust_mean": 0.9903573807179391,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 15,
@@ -223,7 +266,9 @@
           "attacker_bond_share": 0.3408153736452171,
           "honest_bond_share": 0.6591846263547829,
           "honest_trust_mean": 0.9909628051610271,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 16,
@@ -235,7 +280,9 @@
           "attacker_bond_share": 0.3407868212055498,
           "honest_bond_share": 0.6592131787944502,
           "honest_trust_mean": 0.9907433552305595,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 17,
@@ -247,7 +294,9 @@
           "attacker_bond_share": 0.34062104513627856,
           "honest_bond_share": 0.6593789548637214,
           "honest_trust_mean": 0.9912155218608274,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 18,
@@ -259,7 +308,9 @@
           "attacker_bond_share": 0.34066849790536385,
           "honest_bond_share": 0.6593315020946362,
           "honest_trust_mean": 0.9905673392628358,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 19,
@@ -271,7 +322,9 @@
           "attacker_bond_share": 0.3407549441894725,
           "honest_bond_share": 0.6592450558105274,
           "honest_trust_mean": 0.9903847615536642,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 20,
@@ -283,7 +336,9 @@
           "attacker_bond_share": 0.3408065283284581,
           "honest_bond_share": 0.659193471671542,
           "honest_trust_mean": 0.9904680026845215,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 21,
@@ -295,7 +350,9 @@
           "attacker_bond_share": 0.3406911688586824,
           "honest_bond_share": 0.6593088311413177,
           "honest_trust_mean": 0.9910641548899974,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 22,
@@ -307,7 +364,9 @@
           "attacker_bond_share": 0.34059828158468625,
           "honest_bond_share": 0.6594017184153138,
           "honest_trust_mean": 0.9910428384067811,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 23,
@@ -319,7 +378,9 @@
           "attacker_bond_share": 0.34068930111986107,
           "honest_bond_share": 0.6593106988801389,
           "honest_trust_mean": 0.9903870950925091,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 24,
@@ -331,7 +392,9 @@
           "attacker_bond_share": 0.3406890131644009,
           "honest_bond_share": 0.6593109868355992,
           "honest_trust_mean": 0.9907061553088499,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 25,
@@ -343,7 +406,9 @@
           "attacker_bond_share": 0.340854380114281,
           "honest_bond_share": 0.6591456198857191,
           "honest_trust_mean": 0.9900450744483109,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 26,
@@ -355,7 +420,9 @@
           "attacker_bond_share": 0.3408051445122,
           "honest_bond_share": 0.6591948554878,
           "honest_trust_mean": 0.9908182801566225,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 27,
@@ -367,7 +434,9 @@
           "attacker_bond_share": 0.3406664909827619,
           "honest_bond_share": 0.6593335090172381,
           "honest_trust_mean": 0.9911819257628549,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 28,
@@ -379,7 +448,9 @@
           "attacker_bond_share": 0.34080110119836204,
           "honest_bond_share": 0.659198898801638,
           "honest_trust_mean": 0.9901682084589345,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 29,
@@ -391,7 +462,9 @@
           "attacker_bond_share": 0.3406798044287611,
           "honest_bond_share": 0.6593201955712388,
           "honest_trust_mean": 0.991115544962272,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 30,
@@ -403,7 +476,9 @@
           "attacker_bond_share": 0.34073344432106945,
           "honest_bond_share": 0.6592665556789307,
           "honest_trust_mean": 0.990495228911698,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 31,
@@ -415,7 +490,9 @@
           "attacker_bond_share": 0.34081629785715983,
           "honest_bond_share": 0.6591837021428402,
           "honest_trust_mean": 0.9903531026031396,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 32,
@@ -427,7 +504,9 @@
           "attacker_bond_share": 0.3408010318526526,
           "honest_bond_share": 0.6591989681473475,
           "honest_trust_mean": 0.9907133254954756,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 33,
@@ -439,7 +518,9 @@
           "attacker_bond_share": 0.3407434261786326,
           "honest_bond_share": 0.6592565738213674,
           "honest_trust_mean": 0.9908830891839466,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 34,
@@ -451,7 +532,9 @@
           "attacker_bond_share": 0.34068101332286244,
           "honest_bond_share": 0.6593189866771375,
           "honest_trust_mean": 0.9909215513457228,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 35,
@@ -463,7 +546,9 @@
           "attacker_bond_share": 0.3407665227478939,
           "honest_bond_share": 0.6592334772521061,
           "honest_trust_mean": 0.9903573073162831,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 36,
@@ -475,7 +560,9 @@
           "attacker_bond_share": 0.3408447419451908,
           "honest_bond_share": 0.6591552580548092,
           "honest_trust_mean": 0.9903281501160578,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 37,
@@ -487,7 +574,9 @@
           "attacker_bond_share": 0.34079590861581,
           "honest_bond_share": 0.65920409138419,
           "honest_trust_mean": 0.990827684090573,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 38,
@@ -499,7 +588,9 @@
           "attacker_bond_share": 0.34073732672511947,
           "honest_bond_share": 0.6592626732748805,
           "honest_trust_mean": 0.9908827669680718,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 39,
@@ -511,7 +602,9 @@
           "attacker_bond_share": 0.3407885401100585,
           "honest_bond_share": 0.6592114598899415,
           "honest_trust_mean": 0.9904660902800186,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 40,
@@ -523,7 +616,9 @@
           "attacker_bond_share": 0.34087334931026014,
           "honest_bond_share": 0.65912665068974,
           "honest_trust_mean": 0.9903025977937452,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 41,
@@ -535,7 +630,9 @@
           "attacker_bond_share": 0.3408935488575301,
           "honest_bond_share": 0.65910645114247,
           "honest_trust_mean": 0.9905393083589312,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 42,
@@ -547,7 +644,9 @@
           "attacker_bond_share": 0.34094045312844323,
           "honest_bond_share": 0.6590595468715568,
           "honest_trust_mean": 0.9904238089974026,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 43,
@@ -559,7 +658,9 @@
           "attacker_bond_share": 0.34097575995952084,
           "honest_bond_share": 0.6590242400404792,
           "honest_trust_mean": 0.9904432780152027,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 44,
@@ -571,7 +672,9 @@
           "attacker_bond_share": 0.3409693768763621,
           "honest_bond_share": 0.6590306231236379,
           "honest_trust_mean": 0.9906043345086067,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 45,
@@ -583,7 +686,9 @@
           "attacker_bond_share": 0.34093156176867095,
           "honest_bond_share": 0.6590684382313291,
           "honest_trust_mean": 0.990740791202815,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 46,
@@ -595,7 +700,9 @@
           "attacker_bond_share": 0.34082813537927553,
           "honest_bond_share": 0.6591718646207244,
           "honest_trust_mean": 0.991010757691352,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 47,
@@ -607,7 +714,9 @@
           "attacker_bond_share": 0.3407871292722077,
           "honest_bond_share": 0.6592128707277923,
           "honest_trust_mean": 0.9908078417171238,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 48,
@@ -619,7 +728,9 @@
           "attacker_bond_share": 0.34075544148245024,
           "honest_bond_share": 0.6592445585175497,
           "honest_trust_mean": 0.9907957296660199,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 49,
@@ -631,7 +742,9 @@
           "attacker_bond_share": 0.34070903851787615,
           "honest_bond_share": 0.6592909614821238,
           "honest_trust_mean": 0.9908606734476652,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 50,
@@ -643,7 +756,9 @@
           "attacker_bond_share": 0.3408111940786358,
           "honest_bond_share": 0.6591888059213641,
           "honest_trust_mean": 0.9902554267135198,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 51,
@@ -655,7 +770,9 @@
           "attacker_bond_share": 0.34079084432722906,
           "honest_bond_share": 0.6592091556727709,
           "honest_trust_mean": 0.9907229851169265,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 52,
@@ -667,7 +784,9 @@
           "attacker_bond_share": 0.3409345802070985,
           "honest_bond_share": 0.6590654197929016,
           "honest_trust_mean": 0.9900325098202094,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 53,
@@ -679,7 +798,9 @@
           "attacker_bond_share": 0.34101427541921825,
           "honest_bond_share": 0.6589857245807818,
           "honest_trust_mean": 0.9902547343369865,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 54,
@@ -691,7 +812,9 @@
           "attacker_bond_share": 0.3408806708418865,
           "honest_bond_share": 0.6591193291581134,
           "honest_trust_mean": 0.9910895704491048,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 55,
@@ -703,7 +826,9 @@
           "attacker_bond_share": 0.3409591224350541,
           "honest_bond_share": 0.659040877564946,
           "honest_trust_mean": 0.9902889021343808,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 56,
@@ -715,7 +840,9 @@
           "attacker_bond_share": 0.34092541582426517,
           "honest_bond_share": 0.659074584175735,
           "honest_trust_mean": 0.9907287601282009,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 57,
@@ -727,7 +854,9 @@
           "attacker_bond_share": 0.34085983608924886,
           "honest_bond_share": 0.6591401639107511,
           "honest_trust_mean": 0.9908670994142628,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 58,
@@ -739,7 +868,9 @@
           "attacker_bond_share": 0.34073769522557373,
           "honest_bond_share": 0.6592623047744263,
           "honest_trust_mean": 0.9911160012931899,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 59,
@@ -751,7 +882,9 @@
           "attacker_bond_share": 0.3408347862784045,
           "honest_bond_share": 0.6591652137215954,
           "honest_trust_mean": 0.9902571143508817,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 60,
@@ -763,7 +896,9 @@
           "attacker_bond_share": 0.3407242659923646,
           "honest_bond_share": 0.6592757340076354,
           "honest_trust_mean": 0.9910865072365952,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 61,
@@ -775,7 +910,9 @@
           "attacker_bond_share": 0.34071059910393026,
           "honest_bond_share": 0.6592894008960698,
           "honest_trust_mean": 0.9907382790609252,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 62,
@@ -787,7 +924,9 @@
           "attacker_bond_share": 0.34081389380546506,
           "honest_bond_share": 0.6591861061945349,
           "honest_trust_mean": 0.9902577033446309,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 63,
@@ -799,7 +938,9 @@
           "attacker_bond_share": 0.34082337773605553,
           "honest_bond_share": 0.6591766222639445,
           "honest_trust_mean": 0.9905979786384929,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 64,
@@ -811,7 +952,9 @@
           "attacker_bond_share": 0.3408322742400757,
           "honest_bond_share": 0.6591677257599242,
           "honest_trust_mean": 0.9905966782258263,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 65,
@@ -823,7 +966,9 @@
           "attacker_bond_share": 0.3409631513409241,
           "honest_bond_share": 0.659036848659076,
           "honest_trust_mean": 0.9900727292973859,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 66,
@@ -835,7 +980,9 @@
           "attacker_bond_share": 0.3409932009623931,
           "honest_bond_share": 0.6590067990376068,
           "honest_trust_mean": 0.990455333087845,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 67,
@@ -847,7 +994,9 @@
           "attacker_bond_share": 0.3410178962794842,
           "honest_bond_share": 0.6589821037205159,
           "honest_trust_mean": 0.9904649705231046,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 68,
@@ -859,7 +1008,9 @@
           "attacker_bond_share": 0.3409565620592298,
           "honest_bond_share": 0.6590434379407702,
           "honest_trust_mean": 0.9908188415782465,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 69,
@@ -871,7 +1022,9 @@
           "attacker_bond_share": 0.34088997958399553,
           "honest_bond_share": 0.6591100204160044,
           "honest_trust_mean": 0.9908644476873344,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 70,
@@ -883,7 +1036,9 @@
           "attacker_bond_share": 0.3409370746650075,
           "honest_bond_share": 0.6590629253349926,
           "honest_trust_mean": 0.990419436763365,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 71,
@@ -895,7 +1050,9 @@
           "attacker_bond_share": 0.34093862575736233,
           "honest_bond_share": 0.6590613742426377,
           "honest_trust_mean": 0.9905845511273474,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 72,
@@ -907,7 +1064,9 @@
           "attacker_bond_share": 0.3409092278776043,
           "honest_bond_share": 0.6590907721223958,
           "honest_trust_mean": 0.9907173123422379,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 73,
@@ -919,7 +1078,9 @@
           "attacker_bond_share": 0.34084286304180855,
           "honest_bond_share": 0.6591571369581914,
           "honest_trust_mean": 0.9908822472598681,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 74,
@@ -931,7 +1092,9 @@
           "attacker_bond_share": 0.34079817638565546,
           "honest_bond_share": 0.6592018236143445,
           "honest_trust_mean": 0.990819556864299,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 75,
@@ -943,7 +1106,9 @@
           "attacker_bond_share": 0.3409192404176298,
           "honest_bond_share": 0.6590807595823702,
           "honest_trust_mean": 0.990143731211452,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 76,
@@ -955,7 +1120,9 @@
           "attacker_bond_share": 0.3409350997745143,
           "honest_bond_share": 0.6590649002254857,
           "honest_trust_mean": 0.9905361893761323,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 77,
@@ -967,7 +1134,9 @@
           "attacker_bond_share": 0.3409647707488894,
           "honest_bond_share": 0.6590352292511106,
           "honest_trust_mean": 0.9904694365155298,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 78,
@@ -979,7 +1148,9 @@
           "attacker_bond_share": 0.34085231945053135,
           "honest_bond_share": 0.6591476805494686,
           "honest_trust_mean": 0.9910502764490878,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 79,
@@ -991,7 +1162,9 @@
           "attacker_bond_share": 0.3408132451900136,
           "honest_bond_share": 0.6591867548099865,
           "honest_trust_mean": 0.9907891136718183,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 80,
@@ -1003,7 +1176,9 @@
           "attacker_bond_share": 0.34083468237921893,
           "honest_bond_share": 0.659165317620781,
           "honest_trust_mean": 0.9905508741246819,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 81,
@@ -1015,7 +1190,9 @@
           "attacker_bond_share": 0.340824425883547,
           "honest_bond_share": 0.659175574116453,
           "honest_trust_mean": 0.9906836995553612,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 82,
@@ -1027,7 +1204,9 @@
           "attacker_bond_share": 0.3407937967454238,
           "honest_bond_share": 0.6592062032545761,
           "honest_trust_mean": 0.9907619629734037,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 83,
@@ -1039,7 +1218,9 @@
           "attacker_bond_share": 0.3408166278251493,
           "honest_bond_share": 0.6591833721748507,
           "honest_trust_mean": 0.9905595419547861,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 84,
@@ -1051,7 +1232,9 @@
           "attacker_bond_share": 0.3408266522271084,
           "honest_bond_share": 0.6591733477728916,
           "honest_trust_mean": 0.990600685787562,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 85,
@@ -1063,7 +1246,9 @@
           "attacker_bond_share": 0.34087386548846754,
           "honest_bond_share": 0.6591261345115323,
           "honest_trust_mean": 0.9904414240635178,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 86,
@@ -1075,7 +1260,9 @@
           "attacker_bond_share": 0.34103725586493666,
           "honest_bond_share": 0.6589627441350634,
           "honest_trust_mean": 0.9899003963380035,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 87,
@@ -1087,7 +1274,9 @@
           "attacker_bond_share": 0.34107147484476413,
           "honest_bond_share": 0.6589285251552359,
           "honest_trust_mean": 0.9904106255477498,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 88,
@@ -1099,7 +1288,9 @@
           "attacker_bond_share": 0.3410550328304786,
           "honest_bond_share": 0.6589449671695214,
           "honest_trust_mean": 0.990611645144719,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 89,
@@ -1111,7 +1302,9 @@
           "attacker_bond_share": 0.3411004846928483,
           "honest_bond_share": 0.6588995153071516,
           "honest_trust_mean": 0.9903534549932365,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 90,
@@ -1123,7 +1316,9 @@
           "attacker_bond_share": 0.3410401085285709,
           "honest_bond_share": 0.658959891471429,
           "honest_trust_mean": 0.9907828946481193,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 91,
@@ -1135,7 +1330,9 @@
           "attacker_bond_share": 0.34107671733041944,
           "honest_bond_share": 0.6589232826695806,
           "honest_trust_mean": 0.9903876676017096,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 92,
@@ -1147,7 +1344,9 @@
           "attacker_bond_share": 0.34106136511303226,
           "honest_bond_share": 0.6589386348869677,
           "honest_trust_mean": 0.9906080942175776,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 93,
@@ -1159,7 +1358,9 @@
           "attacker_bond_share": 0.34102228364958537,
           "honest_bond_share": 0.6589777163504146,
           "honest_trust_mean": 0.9907047486623328,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 94,
@@ -1171,7 +1372,9 @@
           "attacker_bond_share": 0.34103981663681054,
           "honest_bond_share": 0.6589601833631894,
           "honest_trust_mean": 0.990487158928929,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 95,
@@ -1183,7 +1386,9 @@
           "attacker_bond_share": 0.3410161675791949,
           "honest_bond_share": 0.658983832420805,
           "honest_trust_mean": 0.9906566921437527,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 96,
@@ -1195,7 +1400,9 @@
           "attacker_bond_share": 0.3411447963504791,
           "honest_bond_share": 0.6588552036495208,
           "honest_trust_mean": 0.9900108076232228,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 97,
@@ -1207,7 +1414,9 @@
           "attacker_bond_share": 0.3410496082017748,
           "honest_bond_share": 0.6589503917982252,
           "honest_trust_mean": 0.9909033114224866,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 98,
@@ -1219,7 +1428,9 @@
           "attacker_bond_share": 0.34101394317990347,
           "honest_bond_share": 0.6589860568200965,
           "honest_trust_mean": 0.9907006737534154,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 99,
@@ -1231,7 +1442,9 @@
           "attacker_bond_share": 0.3410397474383887,
           "honest_bond_share": 0.6589602525616113,
           "honest_trust_mean": 0.9904391959534442,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 100,
@@ -1243,7 +1456,9 @@
           "attacker_bond_share": 0.34102500062938285,
           "honest_bond_share": 0.6589749993706171,
           "honest_trust_mean": 0.9906171729849259,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         }
       ]
     },
@@ -1264,6 +1479,15 @@
       "cumulative_attacker_reward_share": 0.2532945507995468,
       "cumulative_attacker_dividend_share": 0.19345121944859167,
       "cumulative_honest_dividend_share": 0.8065487805514081,
+      "commit_reveal_delay": 0,
+      "quality_shock_epoch": null,
+      "immunity_epochs": 0,
+      "prune_interval": 0,
+      "deregistered": {
+        "honest": 0,
+        "attacker": 0,
+        "immune_fallback": 0
+      },
       "final": {
         "epoch": 100,
         "attacker_stake_share": 0.6,
@@ -1274,7 +1498,9 @@
         "attacker_bond_share": 0.7511086293816377,
         "honest_bond_share": 0.2488913706183623,
         "honest_trust_mean": 0.010084116189746575,
-        "attacker_trust_mean": 0.9923706835732194
+        "attacker_trust_mean": 0.9923706835732194,
+        "deregistered_honest": 0,
+        "deregistered_attacker": 0
       },
       "series": [
         {
@@ -1287,7 +1513,9 @@
           "attacker_bond_share": 0.025985223680480958,
           "honest_bond_share": 0.974014776319519,
           "honest_trust_mean": 0.9903373620744516,
-          "attacker_trust_mean": 0.011139593104443575
+          "attacker_trust_mean": 0.011139593104443575,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 2,
@@ -1299,7 +1527,9 @@
           "attacker_bond_share": 0.02221169565976447,
           "honest_bond_share": 0.9777883043402354,
           "honest_trust_mean": 0.9900234871618012,
-          "attacker_trust_mean": 0.009636466869222695
+          "attacker_trust_mean": 0.009636466869222695,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 3,
@@ -1311,7 +1541,9 @@
           "attacker_bond_share": 0.022490475779568447,
           "honest_bond_share": 0.9775095242204316,
           "honest_trust_mean": 0.990466772721379,
-          "attacker_trust_mean": 0.010492357191714001
+          "attacker_trust_mean": 0.010492357191714001,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 4,
@@ -1323,7 +1555,9 @@
           "attacker_bond_share": 0.02230229272643557,
           "honest_bond_share": 0.9776977072735644,
           "honest_trust_mean": 0.9901649510033494,
-          "attacker_trust_mean": 0.010245299108554394
+          "attacker_trust_mean": 0.010245299108554394,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 5,
@@ -1335,7 +1569,9 @@
           "attacker_bond_share": 0.021687307305005885,
           "honest_bond_share": 0.9783126926949941,
           "honest_trust_mean": 0.9901063814430686,
-          "attacker_trust_mean": 0.009831042337320276
+          "attacker_trust_mean": 0.009831042337320276,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 6,
@@ -1347,7 +1583,9 @@
           "attacker_bond_share": 0.022477482190653444,
           "honest_bond_share": 0.9775225178093465,
           "honest_trust_mean": 0.9904318806801551,
-          "attacker_trust_mean": 0.011009659186820312
+          "attacker_trust_mean": 0.011009659186820312,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 7,
@@ -1359,7 +1597,9 @@
           "attacker_bond_share": 0.022664769894727946,
           "honest_bond_share": 0.9773352301052721,
           "honest_trust_mean": 0.9901981550577035,
-          "attacker_trust_mean": 0.010581672435581084
+          "attacker_trust_mean": 0.010581672435581084,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 8,
@@ -1371,7 +1611,9 @@
           "attacker_bond_share": 0.022535884719559914,
           "honest_bond_share": 0.9774641152804401,
           "honest_trust_mean": 0.9902617514010523,
-          "attacker_trust_mean": 0.010267779309985028
+          "attacker_trust_mean": 0.010267779309985028,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 9,
@@ -1383,7 +1625,9 @@
           "attacker_bond_share": 0.022543998792557918,
           "honest_bond_share": 0.9774560012074421,
           "honest_trust_mean": 0.9900415852873156,
-          "attacker_trust_mean": 0.010392234145206842
+          "attacker_trust_mean": 0.010392234145206842,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 10,
@@ -1395,7 +1639,9 @@
           "attacker_bond_share": 0.02166015181111761,
           "honest_bond_share": 0.9783398481888824,
           "honest_trust_mean": 0.9899924530016502,
-          "attacker_trust_mean": 0.009256631907053555
+          "attacker_trust_mean": 0.009256631907053555,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 11,
@@ -1407,7 +1653,9 @@
           "attacker_bond_share": 0.022125195986434,
           "honest_bond_share": 0.977874804013566,
           "honest_trust_mean": 0.9902397425811882,
-          "attacker_trust_mean": 0.010881058870074338
+          "attacker_trust_mean": 0.010881058870074338,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 12,
@@ -1419,7 +1667,9 @@
           "attacker_bond_share": 0.022378815349219785,
           "honest_bond_share": 0.9776211846507802,
           "honest_trust_mean": 0.9894391798685056,
-          "attacker_trust_mean": 0.010649313367875496
+          "attacker_trust_mean": 0.010649313367875496,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 13,
@@ -1431,7 +1681,9 @@
           "attacker_bond_share": 0.02235972640963351,
           "honest_bond_share": 0.9776402735903665,
           "honest_trust_mean": 0.98961618461187,
-          "attacker_trust_mean": 0.010301263706044077
+          "attacker_trust_mean": 0.010301263706044077,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 14,
@@ -1443,7 +1695,9 @@
           "attacker_bond_share": 0.021939042058680188,
           "honest_bond_share": 0.9780609579413198,
           "honest_trust_mean": 0.9905140494929048,
-          "attacker_trust_mean": 0.009721372884527749
+          "attacker_trust_mean": 0.009721372884527749,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 15,
@@ -1455,7 +1709,9 @@
           "attacker_bond_share": 0.021848750900089666,
           "honest_bond_share": 0.9781512490999104,
           "honest_trust_mean": 0.9897614602273714,
-          "attacker_trust_mean": 0.010101329641019495
+          "attacker_trust_mean": 0.010101329641019495,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 16,
@@ -1467,7 +1723,9 @@
           "attacker_bond_share": 0.02194831628034475,
           "honest_bond_share": 0.9780516837196552,
           "honest_trust_mean": 0.9891774368650327,
-          "attacker_trust_mean": 0.010370542875521725
+          "attacker_trust_mean": 0.010370542875521725,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 17,
@@ -1479,7 +1737,9 @@
           "attacker_bond_share": 0.022032874132966646,
           "honest_bond_share": 0.9779671258670334,
           "honest_trust_mean": 0.9897640304701714,
-          "attacker_trust_mean": 0.010393165204354833
+          "attacker_trust_mean": 0.010393165204354833,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 18,
@@ -1491,7 +1751,9 @@
           "attacker_bond_share": 0.02157280447642101,
           "honest_bond_share": 0.9784271955235789,
           "honest_trust_mean": 0.9893642055209898,
-          "attacker_trust_mean": 0.009485123664991534
+          "attacker_trust_mean": 0.009485123664991534,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 19,
@@ -1503,7 +1765,9 @@
           "attacker_bond_share": 0.021827745908838264,
           "honest_bond_share": 0.9781722540911617,
           "honest_trust_mean": 0.9896775263682891,
-          "attacker_trust_mean": 0.010623604700282304
+          "attacker_trust_mean": 0.010623604700282304,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 20,
@@ -1515,7 +1779,9 @@
           "attacker_bond_share": 0.02208040872147107,
           "honest_bond_share": 0.9779195912785289,
           "honest_trust_mean": 0.9896223451328922,
-          "attacker_trust_mean": 0.010679843861594592
+          "attacker_trust_mean": 0.010679843861594592,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 21,
@@ -1527,7 +1793,9 @@
           "attacker_bond_share": 0.02194324445054779,
           "honest_bond_share": 0.9780567555494522,
           "honest_trust_mean": 0.9882228762465284,
-          "attacker_trust_mean": 0.0099689963004709
+          "attacker_trust_mean": 0.0099689963004709,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 22,
@@ -1539,7 +1807,9 @@
           "attacker_bond_share": 0.022192475618888895,
           "honest_bond_share": 0.9778075243811111,
           "honest_trust_mean": 0.9886193832296248,
-          "attacker_trust_mean": 0.010663475003558144
+          "attacker_trust_mean": 0.010663475003558144,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 23,
@@ -1551,7 +1821,9 @@
           "attacker_bond_share": 0.02268579413118885,
           "honest_bond_share": 0.9773142058688111,
           "honest_trust_mean": 0.9891333920617107,
-          "attacker_trust_mean": 0.011228547627270446
+          "attacker_trust_mean": 0.011228547627270446,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 24,
@@ -1563,7 +1835,9 @@
           "attacker_bond_share": 0.022633773320477273,
           "honest_bond_share": 0.9773662266795227,
           "honest_trust_mean": 0.9883048918729772,
-          "attacker_trust_mean": 0.01023708669343501
+          "attacker_trust_mean": 0.01023708669343501,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 25,
@@ -1575,7 +1849,9 @@
           "attacker_bond_share": 0.02246187674939504,
           "honest_bond_share": 0.977538123250605,
           "honest_trust_mean": 0.9883200429112715,
-          "attacker_trust_mean": 0.01000668712648211
+          "attacker_trust_mean": 0.01000668712648211,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 26,
@@ -1587,7 +1863,9 @@
           "attacker_bond_share": 0.023293188574433955,
           "honest_bond_share": 0.976706811425566,
           "honest_trust_mean": 0.9902812822446929,
-          "attacker_trust_mean": 0.01210376410043233
+          "attacker_trust_mean": 0.01210376410043233,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 27,
@@ -1599,7 +1877,9 @@
           "attacker_bond_share": 0.023516201773429658,
           "honest_bond_share": 0.9764837982265704,
           "honest_trust_mean": 0.9886372313528512,
-          "attacker_trust_mean": 0.010918416193287966
+          "attacker_trust_mean": 0.010918416193287966,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 28,
@@ -1611,7 +1891,9 @@
           "attacker_bond_share": 0.023975912805626123,
           "honest_bond_share": 0.9760240871943738,
           "honest_trust_mean": 0.9892401384472399,
-          "attacker_trust_mean": 0.011497536764370877
+          "attacker_trust_mean": 0.011497536764370877,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 29,
@@ -1623,7 +1905,9 @@
           "attacker_bond_share": 0.023822029116102733,
           "honest_bond_share": 0.9761779708838972,
           "honest_trust_mean": 0.9884509361806664,
-          "attacker_trust_mean": 0.01030308930496587
+          "attacker_trust_mean": 0.01030308930496587,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 30,
@@ -1635,7 +1919,9 @@
           "attacker_bond_share": 0.023776907269478526,
           "honest_bond_share": 0.9762230927305214,
           "honest_trust_mean": 0.9886802351351351,
-          "attacker_trust_mean": 0.01049469863407278
+          "attacker_trust_mean": 0.01049469863407278,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 31,
@@ -1647,7 +1933,9 @@
           "attacker_bond_share": 0.02384012971856246,
           "honest_bond_share": 0.9761598702814376,
           "honest_trust_mean": 0.9888676602193955,
-          "attacker_trust_mean": 0.010712395956102079
+          "attacker_trust_mean": 0.010712395956102079,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 32,
@@ -1659,7 +1947,9 @@
           "attacker_bond_share": 0.024012629151034727,
           "honest_bond_share": 0.9759873708489653,
           "honest_trust_mean": 0.9887714491851725,
-          "attacker_trust_mean": 0.01094839372099188
+          "attacker_trust_mean": 0.01094839372099188,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 33,
@@ -1671,7 +1961,9 @@
           "attacker_bond_share": 0.02435575390178709,
           "honest_bond_share": 0.9756442460982129,
           "honest_trust_mean": 0.9892598984194662,
-          "attacker_trust_mean": 0.011376239435063218
+          "attacker_trust_mean": 0.011376239435063218,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 34,
@@ -1683,7 +1975,9 @@
           "attacker_bond_share": 0.024279680999376333,
           "honest_bond_share": 0.9757203190006237,
           "honest_trust_mean": 0.9886575921414962,
-          "attacker_trust_mean": 0.010540281951384442
+          "attacker_trust_mean": 0.010540281951384442,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 35,
@@ -1695,7 +1989,9 @@
           "attacker_bond_share": 0.024330944599035304,
           "honest_bond_share": 0.9756690554009647,
           "honest_trust_mean": 0.98957636258627,
-          "attacker_trust_mean": 0.010831429740807814
+          "attacker_trust_mean": 0.010831429740807814,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 36,
@@ -1707,7 +2003,9 @@
           "attacker_bond_share": 0.02422373603388464,
           "honest_bond_share": 0.9757762639661154,
           "honest_trust_mean": 0.9889082306369291,
-          "attacker_trust_mean": 0.01048392509728046
+          "attacker_trust_mean": 0.01048392509728046,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 37,
@@ -1719,7 +2017,9 @@
           "attacker_bond_share": 0.024504817560495683,
           "honest_bond_share": 0.9754951824395044,
           "honest_trust_mean": 0.9885293836001955,
-          "attacker_trust_mean": 0.011258592370780845
+          "attacker_trust_mean": 0.011258592370780845,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 38,
@@ -1731,7 +2031,9 @@
           "attacker_bond_share": 0.0241730142618951,
           "honest_bond_share": 0.9758269857381049,
           "honest_trust_mean": 0.9882551992921458,
-          "attacker_trust_mean": 0.010040988194100904
+          "attacker_trust_mean": 0.010040988194100904,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 39,
@@ -1743,7 +2045,9 @@
           "attacker_bond_share": 0.02442357949947174,
           "honest_bond_share": 0.9755764205005283,
           "honest_trust_mean": 0.9875524483931023,
-          "attacker_trust_mean": 0.011139492306872277
+          "attacker_trust_mean": 0.011139492306872277,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 40,
@@ -1755,7 +2059,9 @@
           "attacker_bond_share": 0.024639578885935716,
           "honest_bond_share": 0.9753604211140643,
           "honest_trust_mean": 0.9877935000636102,
-          "attacker_trust_mean": 0.011129969491898886
+          "attacker_trust_mean": 0.011129969491898886,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 41,
@@ -1767,7 +2073,9 @@
           "attacker_bond_share": 0.024646864782133904,
           "honest_bond_share": 0.975353135217866,
           "honest_trust_mean": 0.9883416997977013,
-          "attacker_trust_mean": 0.010756506139465093
+          "attacker_trust_mean": 0.010756506139465093,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 42,
@@ -1779,7 +2087,9 @@
           "attacker_bond_share": 0.024804221958764073,
           "honest_bond_share": 0.9751957780412359,
           "honest_trust_mean": 0.9883956875766933,
-          "attacker_trust_mean": 0.011079508496685384
+          "attacker_trust_mean": 0.011079508496685384,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 43,
@@ -1791,7 +2101,9 @@
           "attacker_bond_share": 0.025012086822760224,
           "honest_bond_share": 0.9749879131772399,
           "honest_trust_mean": 0.9881323769893896,
-          "attacker_trust_mean": 0.011210051723458096
+          "attacker_trust_mean": 0.011210051723458096,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 44,
@@ -1803,7 +2115,9 @@
           "attacker_bond_share": 0.02537389679118888,
           "honest_bond_share": 0.974626103208811,
           "honest_trust_mean": 0.9882353378127142,
-          "attacker_trust_mean": 0.011607467181946773
+          "attacker_trust_mean": 0.011607467181946773,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 45,
@@ -1815,7 +2129,9 @@
           "attacker_bond_share": 0.02522419900898002,
           "honest_bond_share": 0.97477580099102,
           "honest_trust_mean": 0.9891726699362646,
-          "attacker_trust_mean": 0.010624118874874078
+          "attacker_trust_mean": 0.010624118874874078,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 46,
@@ -1827,7 +2143,9 @@
           "attacker_bond_share": 0.02516642723111848,
           "honest_bond_share": 0.9748335727688815,
           "honest_trust_mean": 0.9890617232274042,
-          "attacker_trust_mean": 0.010778575471199786
+          "attacker_trust_mean": 0.010778575471199786,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 47,
@@ -1839,7 +2157,9 @@
           "attacker_bond_share": 0.025676322278356718,
           "honest_bond_share": 0.9743236777216433,
           "honest_trust_mean": 0.9866300088888762,
-          "attacker_trust_mean": 0.011906172140882661
+          "attacker_trust_mean": 0.011906172140882661,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 48,
@@ -1851,7 +2171,9 @@
           "attacker_bond_share": 0.025907842033714067,
           "honest_bond_share": 0.974092157966286,
           "honest_trust_mean": 0.9887160986347819,
-          "attacker_trust_mean": 0.011491082137647421
+          "attacker_trust_mean": 0.011491082137647421,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 49,
@@ -1863,7 +2185,9 @@
           "attacker_bond_share": 0.025822346147703592,
           "honest_bond_share": 0.9741776538522964,
           "honest_trust_mean": 0.9890796403448303,
-          "attacker_trust_mean": 0.01086672946761338
+          "attacker_trust_mean": 0.01086672946761338,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 50,
@@ -1875,7 +2199,9 @@
           "attacker_bond_share": 0.025720361162953898,
           "honest_bond_share": 0.974279638837046,
           "honest_trust_mean": 0.9875541089579738,
-          "attacker_trust_mean": 0.010738167348463303
+          "attacker_trust_mean": 0.010738167348463303,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 51,
@@ -1887,7 +2213,9 @@
           "attacker_bond_share": 0.026533131446190013,
           "honest_bond_share": 0.97346686855381,
           "honest_trust_mean": 0.9879294120057928,
-          "attacker_trust_mean": 0.012842853238158675
+          "attacker_trust_mean": 0.012842853238158675,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 52,
@@ -1899,7 +2227,9 @@
           "attacker_bond_share": 0.02735058113594178,
           "honest_bond_share": 0.9726494188640582,
           "honest_trust_mean": 0.9880186012371786,
-          "attacker_trust_mean": 0.013070994467355537
+          "attacker_trust_mean": 0.013070994467355537,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 53,
@@ -1911,7 +2241,9 @@
           "attacker_bond_share": 0.027771963430485477,
           "honest_bond_share": 0.9722280365695145,
           "honest_trust_mean": 0.9867950921755521,
-          "attacker_trust_mean": 0.012222074731212357
+          "attacker_trust_mean": 0.012222074731212357,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 54,
@@ -1923,7 +2255,9 @@
           "attacker_bond_share": 0.028251028248444828,
           "honest_bond_share": 0.9717489717515552,
           "honest_trust_mean": 0.9871318830352906,
-          "attacker_trust_mean": 0.01248031803605164
+          "attacker_trust_mean": 0.01248031803605164,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 55,
@@ -1935,7 +2269,9 @@
           "attacker_bond_share": 0.02799307742548482,
           "honest_bond_share": 0.9720069225745152,
           "honest_trust_mean": 0.9876928178562974,
-          "attacker_trust_mean": 0.010928015246331451
+          "attacker_trust_mean": 0.010928015246331451,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 56,
@@ -1947,7 +2283,9 @@
           "attacker_bond_share": 0.027603570125647903,
           "honest_bond_share": 0.972396429874352,
           "honest_trust_mean": 0.9868992421047418,
-          "attacker_trust_mean": 0.01055737131471838
+          "attacker_trust_mean": 0.01055737131471838,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 57,
@@ -1959,7 +2297,9 @@
           "attacker_bond_share": 0.027508459116462627,
           "honest_bond_share": 0.9724915408835374,
           "honest_trust_mean": 0.9872626143974854,
-          "attacker_trust_mean": 0.011120004083151632
+          "attacker_trust_mean": 0.011120004083151632,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 58,
@@ -1971,7 +2311,9 @@
           "attacker_bond_share": 0.027510154572697773,
           "honest_bond_share": 0.9724898454273022,
           "honest_trust_mean": 0.9861423700590357,
-          "attacker_trust_mean": 0.011257698164244413
+          "attacker_trust_mean": 0.011257698164244413,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 59,
@@ -1983,7 +2325,9 @@
           "attacker_bond_share": 0.027704230204279513,
           "honest_bond_share": 0.9722957697957205,
           "honest_trust_mean": 0.986165079569396,
-          "attacker_trust_mean": 0.011690355447181265
+          "attacker_trust_mean": 0.011690355447181265,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 60,
@@ -1995,7 +2339,9 @@
           "attacker_bond_share": 0.02760091931530327,
           "honest_bond_share": 0.9723990806846967,
           "honest_trust_mean": 0.9873724391096119,
-          "attacker_trust_mean": 0.011128502144602573
+          "attacker_trust_mean": 0.011128502144602573,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 61,
@@ -2007,7 +2353,9 @@
           "attacker_bond_share": 0.02740653122069182,
           "honest_bond_share": 0.9725934687793082,
           "honest_trust_mean": 0.9866754779368472,
-          "attacker_trust_mean": 0.010876799443599837
+          "attacker_trust_mean": 0.010876799443599837,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 62,
@@ -2019,7 +2367,9 @@
           "attacker_bond_share": 0.027359193492064393,
           "honest_bond_share": 0.9726408065079356,
           "honest_trust_mean": 0.9863955725586684,
-          "attacker_trust_mean": 0.011139493336937692
+          "attacker_trust_mean": 0.011139493336937692,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 63,
@@ -2031,7 +2381,9 @@
           "attacker_bond_share": 0.02768473358051613,
           "honest_bond_share": 0.9723152664194838,
           "honest_trust_mean": 0.984815503861364,
-          "attacker_trust_mean": 0.011894769970345493
+          "attacker_trust_mean": 0.011894769970345493,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 64,
@@ -2043,7 +2395,9 @@
           "attacker_bond_share": 0.027943402098268223,
           "honest_bond_share": 0.9720565979017317,
           "honest_trust_mean": 0.9876481889437629,
-          "attacker_trust_mean": 0.011955777304570966
+          "attacker_trust_mean": 0.011955777304570966,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 65,
@@ -2055,7 +2409,9 @@
           "attacker_bond_share": 0.028333696610294428,
           "honest_bond_share": 0.9716663033897055,
           "honest_trust_mean": 0.9842542776090828,
-          "attacker_trust_mean": 0.01215767092115626
+          "attacker_trust_mean": 0.01215767092115626,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 66,
@@ -2067,7 +2423,9 @@
           "attacker_bond_share": 0.028500130014496698,
           "honest_bond_share": 0.9714998699855033,
           "honest_trust_mean": 0.9850814481800546,
-          "attacker_trust_mean": 0.01176666008076939
+          "attacker_trust_mean": 0.01176666008076939,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 67,
@@ -2079,7 +2437,9 @@
           "attacker_bond_share": 0.028634527003019123,
           "honest_bond_share": 0.9713654729969808,
           "honest_trust_mean": 0.9841389466181955,
-          "attacker_trust_mean": 0.011685087545817126
+          "attacker_trust_mean": 0.011685087545817126,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 68,
@@ -2091,7 +2451,9 @@
           "attacker_bond_share": 0.02908384175987565,
           "honest_bond_share": 0.9709161582401243,
           "honest_trust_mean": 0.9838785887771114,
-          "attacker_trust_mean": 0.012441586843875668
+          "attacker_trust_mean": 0.012441586843875668,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 69,
@@ -2103,7 +2465,9 @@
           "attacker_bond_share": 0.029828847907309188,
           "honest_bond_share": 0.9701711520926908,
           "honest_trust_mean": 0.9831566290109043,
-          "attacker_trust_mean": 0.01325236202490162
+          "attacker_trust_mean": 0.01325236202490162,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 70,
@@ -2115,7 +2479,9 @@
           "attacker_bond_share": 0.03008511265401798,
           "honest_bond_share": 0.9699148873459821,
           "honest_trust_mean": 0.9821182610161961,
-          "attacker_trust_mean": 0.012178830659726202
+          "attacker_trust_mean": 0.012178830659726202,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 71,
@@ -2127,7 +2493,9 @@
           "attacker_bond_share": 0.031130398586204852,
           "honest_bond_share": 0.9688696014137951,
           "honest_trust_mean": 0.9812677834120189,
-          "attacker_trust_mean": 0.01421368602827183
+          "attacker_trust_mean": 0.01421368602827183,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 72,
@@ -2139,7 +2507,9 @@
           "attacker_bond_share": 0.031486913630619666,
           "honest_bond_share": 0.9685130863693804,
           "honest_trust_mean": 0.9805610651395225,
-          "attacker_trust_mean": 0.012655727630908688
+          "attacker_trust_mean": 0.012655727630908688,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 73,
@@ -2151,7 +2521,9 @@
           "attacker_bond_share": 0.03128209402028368,
           "honest_bond_share": 0.9687179059797163,
           "honest_trust_mean": 0.9838514744349749,
-          "attacker_trust_mean": 0.011571491401821182
+          "attacker_trust_mean": 0.011571491401821182,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 74,
@@ -2163,7 +2535,9 @@
           "attacker_bond_share": 0.03175633725053714,
           "honest_bond_share": 0.9682436627494629,
           "honest_trust_mean": 0.9809626239760043,
-          "attacker_trust_mean": 0.012998909365917292
+          "attacker_trust_mean": 0.012998909365917292,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 75,
@@ -2175,7 +2549,9 @@
           "attacker_bond_share": 0.03239473508452886,
           "honest_bond_share": 0.9676052649154712,
           "honest_trust_mean": 0.9775909702449534,
-          "attacker_trust_mean": 0.013384882266579558
+          "attacker_trust_mean": 0.013384882266579558,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 76,
@@ -2187,7 +2563,9 @@
           "attacker_bond_share": 0.03293333752413907,
           "honest_bond_share": 0.967066662475861,
           "honest_trust_mean": 0.9807236070913578,
-          "attacker_trust_mean": 0.013425177521375984
+          "attacker_trust_mean": 0.013425177521375984,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 77,
@@ -2199,7 +2577,9 @@
           "attacker_bond_share": 0.03347556097931141,
           "honest_bond_share": 0.9665244390206886,
           "honest_trust_mean": 0.9793819113403419,
-          "attacker_trust_mean": 0.013507146442121953
+          "attacker_trust_mean": 0.013507146442121953,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 78,
@@ -2211,7 +2591,9 @@
           "attacker_bond_share": 0.03347257164083683,
           "honest_bond_share": 0.9665274283591632,
           "honest_trust_mean": 0.9810090289735536,
-          "attacker_trust_mean": 0.012361130007323562
+          "attacker_trust_mean": 0.012361130007323562,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 79,
@@ -2223,7 +2605,9 @@
           "attacker_bond_share": 0.03353048309840097,
           "honest_bond_share": 0.966469516901599,
           "honest_trust_mean": 0.9831311681084374,
-          "attacker_trust_mean": 0.012607394142512895
+          "attacker_trust_mean": 0.012607394142512895,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 80,
@@ -2235,7 +2619,9 @@
           "attacker_bond_share": 0.03392437427076504,
           "honest_bond_share": 0.9660756257292349,
           "honest_trust_mean": 0.977611441092191,
-          "attacker_trust_mean": 0.013194404218371527
+          "attacker_trust_mean": 0.013194404218371527,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 81,
@@ -2247,7 +2633,9 @@
           "attacker_bond_share": 0.08743626777497486,
           "honest_bond_share": 0.9125637322250252,
           "honest_trust_mean": 0.009959683178897933,
-          "attacker_trust_mean": 0.9929005709154849
+          "attacker_trust_mean": 0.9929005709154849,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 82,
@@ -2259,7 +2647,9 @@
           "attacker_bond_share": 0.13972280222703118,
           "honest_bond_share": 0.8602771977729688,
           "honest_trust_mean": 0.010202050507356166,
-          "attacker_trust_mean": 0.9928041292044593
+          "attacker_trust_mean": 0.9928041292044593,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 83,
@@ -2271,7 +2661,9 @@
           "attacker_bond_share": 0.19051727749537337,
           "honest_bond_share": 0.8094827225046266,
           "honest_trust_mean": 0.010375306220777685,
-          "attacker_trust_mean": 0.992686694132069
+          "attacker_trust_mean": 0.992686694132069,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 84,
@@ -2283,7 +2675,9 @@
           "attacker_bond_share": 0.2396745682327805,
           "honest_bond_share": 0.7603254317672196,
           "honest_trust_mean": 0.010073455495965165,
-          "attacker_trust_mean": 0.9925003254163823
+          "attacker_trust_mean": 0.9925003254163823,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 85,
@@ -2295,7 +2689,9 @@
           "attacker_bond_share": 0.28714011285596985,
           "honest_bond_share": 0.7128598871440301,
           "honest_trust_mean": 0.009801515745119012,
-          "attacker_trust_mean": 0.9923906052553217
+          "attacker_trust_mean": 0.9923906052553217,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 86,
@@ -2307,7 +2703,9 @@
           "attacker_bond_share": 0.33300761865403944,
           "honest_bond_share": 0.6669923813459606,
           "honest_trust_mean": 0.009709248622832076,
-          "attacker_trust_mean": 0.9927538106481756
+          "attacker_trust_mean": 0.9927538106481756,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 87,
@@ -2319,7 +2717,9 @@
           "attacker_bond_share": 0.37647129624245235,
           "honest_bond_share": 0.6235287037575477,
           "honest_trust_mean": 0.010205071524774057,
-          "attacker_trust_mean": 0.9925306817511336
+          "attacker_trust_mean": 0.9925306817511336,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 88,
@@ -2331,7 +2731,9 @@
           "attacker_bond_share": 0.4178850775272075,
           "honest_bond_share": 0.5821149224727925,
           "honest_trust_mean": 0.010015851849896996,
-          "attacker_trust_mean": 0.9924889001133285
+          "attacker_trust_mean": 0.9924889001133285,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 89,
@@ -2343,7 +2745,9 @@
           "attacker_bond_share": 0.4568034030860277,
           "honest_bond_share": 0.5431965969139723,
           "honest_trust_mean": 0.010599463642896883,
-          "attacker_trust_mean": 0.9925745361349668
+          "attacker_trust_mean": 0.9925745361349668,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 90,
@@ -2355,7 +2759,9 @@
           "attacker_bond_share": 0.4938008412245319,
           "honest_bond_share": 0.5061991587754682,
           "honest_trust_mean": 0.010208002891698998,
-          "attacker_trust_mean": 0.992690108552821
+          "attacker_trust_mean": 0.992690108552821,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 91,
@@ -2367,7 +2773,9 @@
           "attacker_bond_share": 0.5284698290517624,
           "honest_bond_share": 0.4715301709482376,
           "honest_trust_mean": 0.01029564963726044,
-          "attacker_trust_mean": 0.9926147079950901
+          "attacker_trust_mean": 0.9926147079950901,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 92,
@@ -2379,7 +2787,9 @@
           "attacker_bond_share": 0.5608681975187457,
           "honest_bond_share": 0.4391318024812544,
           "honest_trust_mean": 0.010232247798140958,
-          "attacker_trust_mean": 0.992391633305674
+          "attacker_trust_mean": 0.992391633305674,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 93,
@@ -2391,7 +2801,9 @@
           "attacker_bond_share": 0.5919115017231585,
           "honest_bond_share": 0.40808849827684135,
           "honest_trust_mean": 0.00958757505086309,
-          "attacker_trust_mean": 0.9927547124913523
+          "attacker_trust_mean": 0.9927547124913523,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 94,
@@ -2403,7 +2815,9 @@
           "attacker_bond_share": 0.620328000224113,
           "honest_bond_share": 0.37967199977588706,
           "honest_trust_mean": 0.009854313448179546,
-          "attacker_trust_mean": 0.9922619274930059
+          "attacker_trust_mean": 0.9922619274930059,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 95,
@@ -2415,7 +2829,9 @@
           "attacker_bond_share": 0.6468632976686789,
           "honest_bond_share": 0.35313670233132116,
           "honest_trust_mean": 0.009863698511987127,
-          "attacker_trust_mean": 0.9925815114300736
+          "attacker_trust_mean": 0.9925815114300736,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 96,
@@ -2427,7 +2843,9 @@
           "attacker_bond_share": 0.6709939812356132,
           "honest_bond_share": 0.3290060187643869,
           "honest_trust_mean": 0.010203346957848794,
-          "attacker_trust_mean": 0.9924426112124014
+          "attacker_trust_mean": 0.9924426112124014,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 97,
@@ -2439,7 +2857,9 @@
           "attacker_bond_share": 0.6935339329512521,
           "honest_bond_share": 0.30646606704874785,
           "honest_trust_mean": 0.009962630200892358,
-          "attacker_trust_mean": 0.9923719525608575
+          "attacker_trust_mean": 0.9923719525608575,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 98,
@@ -2451,7 +2871,9 @@
           "attacker_bond_share": 0.7144944662828612,
           "honest_bond_share": 0.28550553371713877,
           "honest_trust_mean": 0.009855563144508646,
-          "attacker_trust_mean": 0.992436869255161
+          "attacker_trust_mean": 0.992436869255161,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 99,
@@ -2463,7 +2885,9 @@
           "attacker_bond_share": 0.7336762366353324,
           "honest_bond_share": 0.26632376336466757,
           "honest_trust_mean": 0.00999215081690374,
-          "attacker_trust_mean": 0.9927880254632433
+          "attacker_trust_mean": 0.9927880254632433,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 100,
@@ -2475,7 +2899,9 @@
           "attacker_bond_share": 0.7511086293816377,
           "honest_bond_share": 0.2488913706183623,
           "honest_trust_mean": 0.010084116189746575,
-          "attacker_trust_mean": 0.9923706835732194
+          "attacker_trust_mean": 0.9923706835732194,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         }
       ]
     },
@@ -2496,6 +2922,15 @@
       "cumulative_attacker_reward_share": 1.0,
       "cumulative_attacker_dividend_share": 0.9739441937103053,
       "cumulative_honest_dividend_share": 0.02605580628969473,
+      "commit_reveal_delay": 0,
+      "quality_shock_epoch": null,
+      "immunity_epochs": 0,
+      "prune_interval": 0,
+      "deregistered": {
+        "honest": 0,
+        "attacker": 0,
+        "immune_fallback": 0
+      },
       "final": {
         "epoch": 100,
         "attacker_stake_share": 0.6,
@@ -2506,7 +2941,9 @@
         "attacker_bond_share": 0.9262203006749372,
         "honest_bond_share": 0.07377969932506283,
         "honest_trust_mean": 0.009850331116453415,
-        "attacker_trust_mean": 0.9925068008935161
+        "attacker_trust_mean": 0.9925068008935161,
+        "deregistered_honest": 0,
+        "deregistered_attacker": 0
       },
       "series": [
         {
@@ -2519,7 +2956,9 @@
           "attacker_bond_share": 0.9319471138495424,
           "honest_bond_share": 0.06805288615045756,
           "honest_trust_mean": 0.009593525314535044,
-          "attacker_trust_mean": 0.9925201522272272
+          "attacker_trust_mean": 0.9925201522272272,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 2,
@@ -2531,7 +2970,9 @@
           "attacker_bond_share": 0.9339759273455611,
           "honest_bond_share": 0.06602407265443881,
           "honest_trust_mean": 0.00940536598646592,
-          "attacker_trust_mean": 0.9926151189439466
+          "attacker_trust_mean": 0.9926151189439466,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 3,
@@ -2543,7 +2984,9 @@
           "attacker_bond_share": 0.9330585818175068,
           "honest_bond_share": 0.06694141818249318,
           "honest_trust_mean": 0.009641583958089402,
-          "attacker_trust_mean": 0.9926566407395588
+          "attacker_trust_mean": 0.9926566407395588,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 4,
@@ -2555,7 +2998,9 @@
           "attacker_bond_share": 0.9299985758451951,
           "honest_bond_share": 0.07000142415480483,
           "honest_trust_mean": 0.010147613293409753,
-          "attacker_trust_mean": 0.9925400400675931
+          "attacker_trust_mean": 0.9925400400675931,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 5,
@@ -2567,7 +3012,9 @@
           "attacker_bond_share": 0.9275552207195277,
           "honest_bond_share": 0.07244477928047224,
           "honest_trust_mean": 0.010311614016970685,
-          "attacker_trust_mean": 0.9923855473525074
+          "attacker_trust_mean": 0.9923855473525074,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 6,
@@ -2579,7 +3026,9 @@
           "attacker_bond_share": 0.9257802807966568,
           "honest_bond_share": 0.07421971920334323,
           "honest_trust_mean": 0.010347816423110811,
-          "attacker_trust_mean": 0.9925155831674911
+          "attacker_trust_mean": 0.9925155831674911,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 7,
@@ -2591,7 +3040,9 @@
           "attacker_bond_share": 0.9253485925493169,
           "honest_bond_share": 0.07465140745068313,
           "honest_trust_mean": 0.010058054104911692,
-          "attacker_trust_mean": 0.9924345923832516
+          "attacker_trust_mean": 0.9924345923832516,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 8,
@@ -2603,7 +3054,9 @@
           "attacker_bond_share": 0.9257607939328563,
           "honest_bond_share": 0.07423920606714371,
           "honest_trust_mean": 0.009839016927930773,
-          "attacker_trust_mean": 0.9927876824573628
+          "attacker_trust_mean": 0.9927876824573628,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 9,
@@ -2615,7 +3068,9 @@
           "attacker_bond_share": 0.9253519217111217,
           "honest_bond_share": 0.07464807828887833,
           "honest_trust_mean": 0.010074828745868694,
-          "attacker_trust_mean": 0.9924095504127401
+          "attacker_trust_mean": 0.9924095504127401,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 10,
@@ -2627,7 +3082,9 @@
           "attacker_bond_share": 0.926295063009314,
           "honest_bond_share": 0.07370493699068609,
           "honest_trust_mean": 0.00960456992806366,
-          "attacker_trust_mean": 0.9924736044181911
+          "attacker_trust_mean": 0.9924736044181911,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 11,
@@ -2639,7 +3096,9 @@
           "attacker_bond_share": 0.9265041522225032,
           "honest_bond_share": 0.07349584777749682,
           "honest_trust_mean": 0.009866990138744258,
-          "attacker_trust_mean": 0.9927853551750737
+          "attacker_trust_mean": 0.9927853551750737,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 12,
@@ -2651,7 +3110,9 @@
           "attacker_bond_share": 0.9258682912941699,
           "honest_bond_share": 0.07413170870583011,
           "honest_trust_mean": 0.010166470583916605,
-          "attacker_trust_mean": 0.9928837584335476
+          "attacker_trust_mean": 0.9928837584335476,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 13,
@@ -2663,7 +3124,9 @@
           "attacker_bond_share": 0.9247791169046526,
           "honest_bond_share": 0.07522088309534744,
           "honest_trust_mean": 0.010394739528874243,
-          "attacker_trust_mean": 0.9925691944705872
+          "attacker_trust_mean": 0.9925691944705872,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 14,
@@ -2675,7 +3138,9 @@
           "attacker_bond_share": 0.9248229091252553,
           "honest_bond_share": 0.07517709087474468,
           "honest_trust_mean": 0.00996629746036994,
-          "attacker_trust_mean": 0.9920994316822253
+          "attacker_trust_mean": 0.9920994316822253,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 15,
@@ -2687,7 +3152,9 @@
           "attacker_bond_share": 0.9249439386127968,
           "honest_bond_share": 0.07505606138720322,
           "honest_trust_mean": 0.010008944713803604,
-          "attacker_trust_mean": 0.9928651286322026
+          "attacker_trust_mean": 0.9928651286322026,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 16,
@@ -2699,7 +3166,9 @@
           "attacker_bond_share": 0.9251759809139236,
           "honest_bond_share": 0.07482401908607644,
           "honest_trust_mean": 0.00987006469666328,
-          "attacker_trust_mean": 0.9925528601172438
+          "attacker_trust_mean": 0.9925528601172438,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 17,
@@ -2711,7 +3180,9 @@
           "attacker_bond_share": 0.924859098786121,
           "honest_bond_share": 0.07514090121387904,
           "honest_trust_mean": 0.010149479238928798,
-          "attacker_trust_mean": 0.9928501391770983
+          "attacker_trust_mean": 0.9928501391770983,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 18,
@@ -2723,7 +3194,9 @@
           "attacker_bond_share": 0.9237903026329886,
           "honest_bond_share": 0.07620969736701139,
           "honest_trust_mean": 0.010524655133141013,
-          "attacker_trust_mean": 0.9922981317245498
+          "attacker_trust_mean": 0.9922981317245498,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 19,
@@ -2735,7 +3208,9 @@
           "attacker_bond_share": 0.9237325549604029,
           "honest_bond_share": 0.07626744503959723,
           "honest_trust_mean": 0.01008616329590073,
-          "attacker_trust_mean": 0.9925303042456423
+          "attacker_trust_mean": 0.9925303042456423,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 20,
@@ -2747,7 +3222,9 @@
           "attacker_bond_share": 0.9244433606441177,
           "honest_bond_share": 0.07555663935588239,
           "honest_trust_mean": 0.009708584802615904,
-          "attacker_trust_mean": 0.992422326983828
+          "attacker_trust_mean": 0.992422326983828,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 21,
@@ -2759,7 +3236,9 @@
           "attacker_bond_share": 0.9241212214930873,
           "honest_bond_share": 0.07587877850691267,
           "honest_trust_mean": 0.010216799083532548,
-          "attacker_trust_mean": 0.9925744343154598
+          "attacker_trust_mean": 0.9925744343154598,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 22,
@@ -2771,7 +3250,9 @@
           "attacker_bond_share": 0.9235525626664813,
           "honest_bond_share": 0.07644743733351869,
           "honest_trust_mean": 0.010373063848599639,
-          "attacker_trust_mean": 0.9925049627944792
+          "attacker_trust_mean": 0.9925049627944792,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 23,
@@ -2783,7 +3264,9 @@
           "attacker_bond_share": 0.9223366033136513,
           "honest_bond_share": 0.07766339668634865,
           "honest_trust_mean": 0.010762910016359565,
-          "attacker_trust_mean": 0.9927823473534878
+          "attacker_trust_mean": 0.9927823473534878,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 24,
@@ -2795,7 +3278,9 @@
           "attacker_bond_share": 0.9223138913327078,
           "honest_bond_share": 0.07768610866729217,
           "honest_trust_mean": 0.0101628404500894,
-          "attacker_trust_mean": 0.9924657785492296
+          "attacker_trust_mean": 0.9924657785492296,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 25,
@@ -2807,7 +3292,9 @@
           "attacker_bond_share": 0.923373314101417,
           "honest_bond_share": 0.07662668589858307,
           "honest_trust_mean": 0.009589550347252437,
-          "attacker_trust_mean": 0.9925314208659758
+          "attacker_trust_mean": 0.9925314208659758,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 26,
@@ -2819,7 +3306,9 @@
           "attacker_bond_share": 0.9243232280800947,
           "honest_bond_share": 0.07567677191990542,
           "honest_trust_mean": 0.009607904357611758,
-          "attacker_trust_mean": 0.9925398777089125
+          "attacker_trust_mean": 0.9925398777089125,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 27,
@@ -2831,7 +3320,9 @@
           "attacker_bond_share": 0.9253190758797202,
           "honest_bond_share": 0.07468092412027987,
           "honest_trust_mean": 0.009494762662706893,
-          "attacker_trust_mean": 0.9926954029433454
+          "attacker_trust_mean": 0.9926954029433454,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 28,
@@ -2843,7 +3334,9 @@
           "attacker_bond_share": 0.9258602441527666,
           "honest_bond_share": 0.07413975584723345,
           "honest_trust_mean": 0.009677499829564574,
-          "attacker_trust_mean": 0.9926408259550743
+          "attacker_trust_mean": 0.9926408259550743,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 29,
@@ -2855,7 +3348,9 @@
           "attacker_bond_share": 0.9248532431868329,
           "honest_bond_share": 0.07514675681316711,
           "honest_trust_mean": 0.010504375491278145,
-          "attacker_trust_mean": 0.9924645781369544
+          "attacker_trust_mean": 0.9924645781369544,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 30,
@@ -2867,7 +3362,9 @@
           "attacker_bond_share": 0.92533558643223,
           "honest_bond_share": 0.07466441356776997,
           "honest_trust_mean": 0.009746228054697045,
-          "attacker_trust_mean": 0.9926736263012693
+          "attacker_trust_mean": 0.9926736263012693,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 31,
@@ -2879,7 +3376,9 @@
           "attacker_bond_share": 0.9264963560955657,
           "honest_bond_share": 0.07350364390443428,
           "honest_trust_mean": 0.00936163911527395,
-          "attacker_trust_mean": 0.9925869556877358
+          "attacker_trust_mean": 0.9925869556877358,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 32,
@@ -2891,7 +3390,9 @@
           "attacker_bond_share": 0.9266725328953813,
           "honest_bond_share": 0.07332746710461875,
           "honest_trust_mean": 0.009817591540123367,
-          "attacker_trust_mean": 0.9929481424055792
+          "attacker_trust_mean": 0.9929481424055792,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 33,
@@ -2903,7 +3404,9 @@
           "attacker_bond_share": 0.9263439767881195,
           "honest_bond_share": 0.0736560232118804,
           "honest_trust_mean": 0.010090789623138233,
-          "attacker_trust_mean": 0.992734820941764
+          "attacker_trust_mean": 0.992734820941764,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 34,
@@ -2915,7 +3418,9 @@
           "attacker_bond_share": 0.9261044007007404,
           "honest_bond_share": 0.07389559929925965,
           "honest_trust_mean": 0.010032836337576416,
-          "attacker_trust_mean": 0.9925704049053778
+          "attacker_trust_mean": 0.9925704049053778,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 35,
@@ -2927,7 +3432,9 @@
           "attacker_bond_share": 0.9260967493227935,
           "honest_bond_share": 0.07390325067720653,
           "honest_trust_mean": 0.009923671118104778,
-          "attacker_trust_mean": 0.9925693806582185
+          "attacker_trust_mean": 0.9925693806582185,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 36,
@@ -2939,7 +3446,9 @@
           "attacker_bond_share": 0.9256832327040742,
           "honest_bond_share": 0.07431676729592587,
           "honest_trust_mean": 0.010171877675786834,
-          "attacker_trust_mean": 0.992781642172369
+          "attacker_trust_mean": 0.992781642172369,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 37,
@@ -2951,7 +3460,9 @@
           "attacker_bond_share": 0.9250328693556426,
           "honest_bond_share": 0.07496713064435745,
           "honest_trust_mean": 0.01032431796223063,
-          "attacker_trust_mean": 0.992538411410584
+          "attacker_trust_mean": 0.992538411410584,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 38,
@@ -2963,7 +3474,9 @@
           "attacker_bond_share": 0.9247576801193172,
           "honest_bond_share": 0.07524231988068264,
           "honest_trust_mean": 0.010146007798054094,
-          "attacker_trust_mean": 0.9924252197624638
+          "attacker_trust_mean": 0.9924252197624638,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 39,
@@ -2975,7 +3488,9 @@
           "attacker_bond_share": 0.924516672359751,
           "honest_bond_share": 0.07548332764024895,
           "honest_trust_mean": 0.010149048513424363,
-          "attacker_trust_mean": 0.9923399657411951
+          "attacker_trust_mean": 0.9923399657411951,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 40,
@@ -2987,7 +3502,9 @@
           "attacker_bond_share": 0.9241933401736881,
           "honest_bond_share": 0.07580665982631199,
           "honest_trust_mean": 0.010225925806322953,
-          "attacker_trust_mean": 0.9924962016527284
+          "attacker_trust_mean": 0.9924962016527284,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 41,
@@ -2999,7 +3516,9 @@
           "attacker_bond_share": 0.9245154936140351,
           "honest_bond_share": 0.07548450638596489,
           "honest_trust_mean": 0.009821341827007172,
-          "attacker_trust_mean": 0.9921379704516987
+          "attacker_trust_mean": 0.9921379704516987,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 42,
@@ -3011,7 +3530,9 @@
           "attacker_bond_share": 0.9249530352352737,
           "honest_bond_share": 0.07504696476472633,
           "honest_trust_mean": 0.009759976047587549,
-          "attacker_trust_mean": 0.9925455761707634
+          "attacker_trust_mean": 0.9925455761707634,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 43,
@@ -3023,7 +3544,9 @@
           "attacker_bond_share": 0.9252198406135663,
           "honest_bond_share": 0.0747801593864336,
           "honest_trust_mean": 0.009867117799748536,
-          "attacker_trust_mean": 0.9925975675896044
+          "attacker_trust_mean": 0.9925975675896044,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 44,
@@ -3035,7 +3558,9 @@
           "attacker_bond_share": 0.9258886031977032,
           "honest_bond_share": 0.07411139680229675,
           "honest_trust_mean": 0.009606224444609696,
-          "attacker_trust_mean": 0.9925658912860722
+          "attacker_trust_mean": 0.9925658912860722,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 45,
@@ -3047,7 +3572,9 @@
           "attacker_bond_share": 0.9256885949275885,
           "honest_bond_share": 0.07431140507241166,
           "honest_trust_mean": 0.010068313562075454,
-          "attacker_trust_mean": 0.9927810900550271
+          "attacker_trust_mean": 0.9927810900550271,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 46,
@@ -3059,7 +3586,9 @@
           "attacker_bond_share": 0.9262020633521473,
           "honest_bond_share": 0.07379793664785272,
           "honest_trust_mean": 0.009680147345381713,
-          "attacker_trust_mean": 0.9927276389260098
+          "attacker_trust_mean": 0.9927276389260098,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 47,
@@ -3071,7 +3600,9 @@
           "attacker_bond_share": 0.9253600150603628,
           "honest_bond_share": 0.07463998493963721,
           "honest_trust_mean": 0.010438055202885582,
-          "attacker_trust_mean": 0.992943618750057
+          "attacker_trust_mean": 0.992943618750057,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 48,
@@ -3083,7 +3614,9 @@
           "attacker_bond_share": 0.9257962835501687,
           "honest_bond_share": 0.07420371644983133,
           "honest_trust_mean": 0.009715345230319933,
-          "attacker_trust_mean": 0.9924147485314087
+          "attacker_trust_mean": 0.9924147485314087,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 49,
@@ -3095,7 +3628,9 @@
           "attacker_bond_share": 0.9260063663886129,
           "honest_bond_share": 0.07399363361138717,
           "honest_trust_mean": 0.009820058935306094,
-          "attacker_trust_mean": 0.9924145535831389
+          "attacker_trust_mean": 0.9924145535831389,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 50,
@@ -3107,7 +3642,9 @@
           "attacker_bond_share": 0.9257114583508033,
           "honest_bond_share": 0.07428854164919681,
           "honest_trust_mean": 0.010104174234097095,
-          "attacker_trust_mean": 0.9922670801636515
+          "attacker_trust_mean": 0.9922670801636515,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 51,
@@ -3119,7 +3656,9 @@
           "attacker_bond_share": 0.9249765288937568,
           "honest_bond_share": 0.07502347110624322,
           "honest_trust_mean": 0.010397394825696786,
-          "attacker_trust_mean": 0.9926769046036208
+          "attacker_trust_mean": 0.9926769046036208,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 52,
@@ -3131,7 +3670,9 @@
           "attacker_bond_share": 0.924760672570808,
           "honest_bond_share": 0.07523932742919191,
           "honest_trust_mean": 0.010125061661685607,
-          "attacker_trust_mean": 0.9926348395137645
+          "attacker_trust_mean": 0.9926348395137645,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 53,
@@ -3143,7 +3684,9 @@
           "attacker_bond_share": 0.9245987116470874,
           "honest_bond_share": 0.07540128835291246,
           "honest_trust_mean": 0.010121301205666773,
-          "attacker_trust_mean": 0.9927858088567001
+          "attacker_trust_mean": 0.9927858088567001,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 54,
@@ -3155,7 +3698,9 @@
           "attacker_bond_share": 0.9253749617756786,
           "honest_bond_share": 0.07462503822432144,
           "honest_trust_mean": 0.009571532538030928,
-          "attacker_trust_mean": 0.9926720153503583
+          "attacker_trust_mean": 0.9926720153503583,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 55,
@@ -3167,7 +3712,9 @@
           "attacker_bond_share": 0.9247894169174498,
           "honest_bond_share": 0.07521058308255014,
           "honest_trust_mean": 0.010324125018212857,
-          "attacker_trust_mean": 0.9925346558088549
+          "attacker_trust_mean": 0.9925346558088549,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 56,
@@ -3179,7 +3726,9 @@
           "attacker_bond_share": 0.9248455762600265,
           "honest_bond_share": 0.07515442373997346,
           "honest_trust_mean": 0.009974395309883654,
-          "attacker_trust_mean": 0.99253638226661
+          "attacker_trust_mean": 0.99253638226661,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 57,
@@ -3191,7 +3740,9 @@
           "attacker_bond_share": 0.9259773598414711,
           "honest_bond_share": 0.07402264015852898,
           "honest_trust_mean": 0.009408459240576417,
-          "attacker_trust_mean": 0.9923639210938768
+          "attacker_trust_mean": 0.9923639210938768,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 58,
@@ -3203,7 +3754,9 @@
           "attacker_bond_share": 0.9258043694382554,
           "honest_bond_share": 0.07419563056174457,
           "honest_trust_mean": 0.010036137147601308,
-          "attacker_trust_mean": 0.992845395432265
+          "attacker_trust_mean": 0.992845395432265,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 59,
@@ -3215,7 +3768,9 @@
           "attacker_bond_share": 0.9267572412005718,
           "honest_bond_share": 0.07324275879942821,
           "honest_trust_mean": 0.009420413463684,
-          "attacker_trust_mean": 0.9924511468910975
+          "attacker_trust_mean": 0.9924511468910975,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 60,
@@ -3227,7 +3782,9 @@
           "attacker_bond_share": 0.9265688841373697,
           "honest_bond_share": 0.07343111586263021,
           "honest_trust_mean": 0.01000357760812165,
-          "attacker_trust_mean": 0.9926685570098194
+          "attacker_trust_mean": 0.9926685570098194,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 61,
@@ -3239,7 +3796,9 @@
           "attacker_bond_share": 0.9275230647316686,
           "honest_bond_share": 0.0724769352683315,
           "honest_trust_mean": 0.009364804275962653,
-          "attacker_trust_mean": 0.9924115201159112
+          "attacker_trust_mean": 0.9924115201159112,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 62,
@@ -3251,7 +3810,9 @@
           "attacker_bond_share": 0.9269754219848191,
           "honest_bond_share": 0.07302457801518089,
           "honest_trust_mean": 0.0101596662119549,
-          "attacker_trust_mean": 0.9926505264082854
+          "attacker_trust_mean": 0.9926505264082854,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 63,
@@ -3263,7 +3824,9 @@
           "attacker_bond_share": 0.9278112748316588,
           "honest_bond_share": 0.07218872516834118,
           "honest_trust_mean": 0.00942068091832798,
-          "attacker_trust_mean": 0.9925298801002868
+          "attacker_trust_mean": 0.9925298801002868,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 64,
@@ -3275,7 +3838,9 @@
           "attacker_bond_share": 0.9283488568268661,
           "honest_bond_share": 0.071651143173134,
           "honest_trust_mean": 0.009540369710745851,
-          "attacker_trust_mean": 0.9925855061163303
+          "attacker_trust_mean": 0.9925855061163303,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 65,
@@ -3287,7 +3852,9 @@
           "attacker_bond_share": 0.9272436714192976,
           "honest_bond_share": 0.07275632858070234,
           "honest_trust_mean": 0.010470709748199924,
-          "attacker_trust_mean": 0.9929161581293893
+          "attacker_trust_mean": 0.9929161581293893,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 66,
@@ -3299,7 +3866,9 @@
           "attacker_bond_share": 0.9268050710855626,
           "honest_bond_share": 0.07319492891443749,
           "honest_trust_mean": 0.010096083711894277,
-          "attacker_trust_mean": 0.9923377960407063
+          "attacker_trust_mean": 0.9923377960407063,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 67,
@@ -3311,7 +3880,9 @@
           "attacker_bond_share": 0.9261154050290519,
           "honest_bond_share": 0.07388459497094807,
           "honest_trust_mean": 0.010280647236590956,
-          "attacker_trust_mean": 0.9925873182314202
+          "attacker_trust_mean": 0.9925873182314202,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 68,
@@ -3323,7 +3894,9 @@
           "attacker_bond_share": 0.9254183123898175,
           "honest_bond_share": 0.07458168761018255,
           "honest_trust_mean": 0.010354724947887224,
-          "attacker_trust_mean": 0.992749053695503
+          "attacker_trust_mean": 0.992749053695503,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 69,
@@ -3335,7 +3908,9 @@
           "attacker_bond_share": 0.924162830285987,
           "honest_bond_share": 0.0758371697140131,
           "honest_trust_mean": 0.010681994722288791,
-          "attacker_trust_mean": 0.9924141156942801
+          "attacker_trust_mean": 0.9924141156942801,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 70,
@@ -3347,7 +3922,9 @@
           "attacker_bond_share": 0.9241769088996243,
           "honest_bond_share": 0.07582309110037555,
           "honest_trust_mean": 0.010024143702762462,
-          "attacker_trust_mean": 0.9922201382471375
+          "attacker_trust_mean": 0.9922201382471375,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 71,
@@ -3359,7 +3936,9 @@
           "attacker_bond_share": 0.9231630103471474,
           "honest_bond_share": 0.0768369896528527,
           "honest_trust_mean": 0.010653097063286794,
-          "attacker_trust_mean": 0.9927615822979547
+          "attacker_trust_mean": 0.9927615822979547,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 72,
@@ -3371,7 +3950,9 @@
           "attacker_bond_share": 0.9234784832455144,
           "honest_bond_share": 0.07652151675448554,
           "honest_trust_mean": 0.009921721829589347,
-          "attacker_trust_mean": 0.9929350397041172
+          "attacker_trust_mean": 0.9929350397041172,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 73,
@@ -3383,7 +3964,9 @@
           "attacker_bond_share": 0.92348075358489,
           "honest_bond_share": 0.07651924641511003,
           "honest_trust_mean": 0.010089215992701706,
-          "attacker_trust_mean": 0.9928786849788752
+          "attacker_trust_mean": 0.9928786849788752,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 74,
@@ -3395,7 +3978,9 @@
           "attacker_bond_share": 0.9242707813930093,
           "honest_bond_share": 0.07572921860699078,
           "honest_trust_mean": 0.00964076328348095,
-          "attacker_trust_mean": 0.9925243096035506
+          "attacker_trust_mean": 0.9925243096035506,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 75,
@@ -3407,7 +3992,9 @@
           "attacker_bond_share": 0.9242320460580119,
           "honest_bond_share": 0.0757679539419881,
           "honest_trust_mean": 0.010064747660474672,
-          "attacker_trust_mean": 0.9923939007881815
+          "attacker_trust_mean": 0.9923939007881815,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 76,
@@ -3419,7 +4006,9 @@
           "attacker_bond_share": 0.9243312526148606,
           "honest_bond_share": 0.07566874738513937,
           "honest_trust_mean": 0.009975343688559367,
-          "attacker_trust_mean": 0.9924187617782048
+          "attacker_trust_mean": 0.9924187617782048,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 77,
@@ -3431,7 +4020,9 @@
           "attacker_bond_share": 0.9245480917601615,
           "honest_bond_share": 0.0754519082398386,
           "honest_trust_mean": 0.009932584657591668,
-          "attacker_trust_mean": 0.9926421670602413
+          "attacker_trust_mean": 0.9926421670602413,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 78,
@@ -3443,7 +4034,9 @@
           "attacker_bond_share": 0.9243443930704663,
           "honest_bond_share": 0.07565560692953366,
           "honest_trust_mean": 0.010140092438710743,
-          "attacker_trust_mean": 0.9927229628301735
+          "attacker_trust_mean": 0.9927229628301735,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 79,
@@ -3455,7 +4048,9 @@
           "attacker_bond_share": 0.9237250737904881,
           "honest_bond_share": 0.07627492620951186,
           "honest_trust_mean": 0.01039706676620779,
-          "attacker_trust_mean": 0.9925725675685815
+          "attacker_trust_mean": 0.9925725675685815,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 80,
@@ -3467,7 +4062,9 @@
           "attacker_bond_share": 0.925126861971954,
           "honest_bond_share": 0.07487313802804599,
           "honest_trust_mean": 0.009275003612324745,
-          "attacker_trust_mean": 0.9925197144618954
+          "attacker_trust_mean": 0.9925197144618954,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 81,
@@ -3479,7 +4076,9 @@
           "attacker_bond_share": 0.9252990676384915,
           "honest_bond_share": 0.07470093236150858,
           "honest_trust_mean": 0.00991734222015721,
-          "attacker_trust_mean": 0.9928905792606391
+          "attacker_trust_mean": 0.9928905792606391,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 82,
@@ -3491,7 +4090,9 @@
           "attacker_bond_share": 0.9244056334040432,
           "honest_bond_share": 0.07559436659595672,
           "honest_trust_mean": 0.01054561312711236,
-          "attacker_trust_mean": 0.9928982589415398
+          "attacker_trust_mean": 0.9928982589415398,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 83,
@@ -3503,7 +4104,9 @@
           "attacker_bond_share": 0.9248408462262656,
           "honest_bond_share": 0.07515915377373436,
           "honest_trust_mean": 0.009777834008263707,
-          "attacker_trust_mean": 0.9927540336314418
+          "attacker_trust_mean": 0.9927540336314418,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 84,
@@ -3515,7 +4118,9 @@
           "attacker_bond_share": 0.9257595404101436,
           "honest_bond_share": 0.07424045958985637,
           "honest_trust_mean": 0.009506885316965991,
-          "attacker_trust_mean": 0.992870011406207
+          "attacker_trust_mean": 0.992870011406207,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 85,
@@ -3527,7 +4132,9 @@
           "attacker_bond_share": 0.9256693596075948,
           "honest_bond_share": 0.07433064039240533,
           "honest_trust_mean": 0.009998771034271912,
-          "attacker_trust_mean": 0.9927896372091388
+          "attacker_trust_mean": 0.9927896372091388,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 86,
@@ -3539,7 +4146,9 @@
           "attacker_bond_share": 0.9256145355881107,
           "honest_bond_share": 0.07438546441188933,
           "honest_trust_mean": 0.010007940793906104,
-          "attacker_trust_mean": 0.992454916501261
+          "attacker_trust_mean": 0.992454916501261,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 87,
@@ -3551,7 +4160,9 @@
           "attacker_bond_share": 0.9254210758030019,
           "honest_bond_share": 0.07457892419699821,
           "honest_trust_mean": 0.010085229500703195,
-          "attacker_trust_mean": 0.9926556740543775
+          "attacker_trust_mean": 0.9926556740543775,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 88,
@@ -3563,7 +4174,9 @@
           "attacker_bond_share": 0.925526291351228,
           "honest_bond_share": 0.07447370864877204,
           "honest_trust_mean": 0.009927639746620427,
-          "attacker_trust_mean": 0.9928578706994519
+          "attacker_trust_mean": 0.9928578706994519,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 89,
@@ -3575,7 +4188,9 @@
           "attacker_bond_share": 0.925315201473946,
           "honest_bond_share": 0.07468479852605397,
           "honest_trust_mean": 0.010126431347847617,
-          "attacker_trust_mean": 0.9927690102531955
+          "attacker_trust_mean": 0.9927690102531955,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 90,
@@ -3587,7 +4202,9 @@
           "attacker_bond_share": 0.9264925307030721,
           "honest_bond_share": 0.0735074692969279,
           "honest_trust_mean": 0.009339720251203167,
-          "attacker_trust_mean": 0.9925509448425671
+          "attacker_trust_mean": 0.9925509448425671,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 91,
@@ -3599,7 +4216,9 @@
           "attacker_bond_share": 0.9272240583201737,
           "honest_bond_share": 0.07277594167982634,
           "honest_trust_mean": 0.009539320897713,
-          "attacker_trust_mean": 0.9925415729092479
+          "attacker_trust_mean": 0.9925415729092479,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 92,
@@ -3611,7 +4230,9 @@
           "attacker_bond_share": 0.9274983921971366,
           "honest_bond_share": 0.07250160780286341,
           "honest_trust_mean": 0.00970443954379457,
-          "attacker_trust_mean": 0.9926815261755536
+          "attacker_trust_mean": 0.9926815261755536,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 93,
@@ -3623,7 +4244,9 @@
           "attacker_bond_share": 0.92697322221013,
           "honest_bond_share": 0.07302677778987003,
           "honest_trust_mean": 0.010136883795816627,
-          "attacker_trust_mean": 0.9924397785049133
+          "attacker_trust_mean": 0.9924397785049133,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 94,
@@ -3635,7 +4258,9 @@
           "attacker_bond_share": 0.9266044136121407,
           "honest_bond_share": 0.07339558638785923,
           "honest_trust_mean": 0.010067678417802007,
-          "attacker_trust_mean": 0.9924682985661315
+          "attacker_trust_mean": 0.9924682985661315,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 95,
@@ -3647,7 +4272,9 @@
           "attacker_bond_share": 0.9258062528007229,
           "honest_bond_share": 0.07419374719927699,
           "honest_trust_mean": 0.010376707518712818,
-          "attacker_trust_mean": 0.9925318884454175
+          "attacker_trust_mean": 0.9925318884454175,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 96,
@@ -3659,7 +4286,9 @@
           "attacker_bond_share": 0.9251016879828631,
           "honest_bond_share": 0.07489831201713687,
           "honest_trust_mean": 0.010355699332096393,
-          "attacker_trust_mean": 0.9926000290456624
+          "attacker_trust_mean": 0.9926000290456624,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 97,
@@ -3671,7 +4300,9 @@
           "attacker_bond_share": 0.9259690878698885,
           "honest_bond_share": 0.07403091213011147,
           "honest_trust_mean": 0.009490291901343654,
-          "attacker_trust_mean": 0.9924894052315653
+          "attacker_trust_mean": 0.9924894052315653,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 98,
@@ -3683,7 +4314,9 @@
           "attacker_bond_share": 0.926141984356414,
           "honest_bond_share": 0.07385801564358599,
           "honest_trust_mean": 0.009827970380121407,
-          "attacker_trust_mean": 0.992659257984929
+          "attacker_trust_mean": 0.992659257984929,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 99,
@@ -3695,7 +4328,9 @@
           "attacker_bond_share": 0.9260801821459721,
           "honest_bond_share": 0.07391981785402786,
           "honest_trust_mean": 0.009962063865188145,
-          "attacker_trust_mean": 0.9924495677135677
+          "attacker_trust_mean": 0.9924495677135677,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 100,
@@ -3707,7 +4342,9 @@
           "attacker_bond_share": 0.9262203006749372,
           "honest_bond_share": 0.07377969932506283,
           "honest_trust_mean": 0.009850331116453415,
-          "attacker_trust_mean": 0.9925068008935161
+          "attacker_trust_mean": 0.9925068008935161,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         }
       ]
     },
@@ -3728,6 +4365,15 @@
       "cumulative_attacker_reward_share": 0.5108701886171393,
       "cumulative_attacker_dividend_share": 0.6078094969905993,
       "cumulative_honest_dividend_share": 0.3921905030094008,
+      "commit_reveal_delay": 0,
+      "quality_shock_epoch": null,
+      "immunity_epochs": 0,
+      "prune_interval": 0,
+      "deregistered": {
+        "honest": 0,
+        "attacker": 0,
+        "immune_fallback": 0
+      },
       "final": {
         "epoch": 100,
         "attacker_stake_share": 0.0,
@@ -3738,7 +4384,9 @@
         "attacker_bond_share": 0.0900387088427738,
         "honest_bond_share": 0.9099612911572261,
         "honest_trust_mean": 0.9911740527894537,
-        "attacker_trust_mean": 0.992686774919559
+        "attacker_trust_mean": 0.992686774919559,
+        "deregistered_honest": 0,
+        "deregistered_attacker": 0
       },
       "series": [
         {
@@ -3751,7 +4399,9 @@
           "attacker_bond_share": 0.08472474579252817,
           "honest_bond_share": 0.9152752542074719,
           "honest_trust_mean": 0.9907466691194377,
-          "attacker_trust_mean": 0.9922487732267044
+          "attacker_trust_mean": 0.9922487732267044,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 2,
@@ -3763,7 +4413,9 @@
           "attacker_bond_share": 0.08475051921645511,
           "honest_bond_share": 0.915249480783545,
           "honest_trust_mean": 0.9906940573763006,
-          "attacker_trust_mean": 0.9922544537581592
+          "attacker_trust_mean": 0.9922544537581592,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 3,
@@ -3775,7 +4427,9 @@
           "attacker_bond_share": 0.08448266174601801,
           "honest_bond_share": 0.9155173382539821,
           "honest_trust_mean": 0.9899822096502138,
-          "attacker_trust_mean": 0.9908317212250093
+          "attacker_trust_mean": 0.9908317212250093,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 4,
@@ -3787,7 +4441,9 @@
           "attacker_bond_share": 0.08440203911992211,
           "honest_bond_share": 0.9155979608800779,
           "honest_trust_mean": 0.990489489353148,
-          "attacker_trust_mean": 0.9914864006519876
+          "attacker_trust_mean": 0.9914864006519876,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 5,
@@ -3799,7 +4455,9 @@
           "attacker_bond_share": 0.08418816379056558,
           "honest_bond_share": 0.9158118362094344,
           "honest_trust_mean": 0.9906382513201512,
-          "attacker_trust_mean": 0.9908870393574775
+          "attacker_trust_mean": 0.9908870393574775,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 6,
@@ -3811,7 +4469,9 @@
           "attacker_bond_share": 0.08409238497517299,
           "honest_bond_share": 0.9159076150248271,
           "honest_trust_mean": 0.9910253076770967,
-          "attacker_trust_mean": 0.9915001033413661
+          "attacker_trust_mean": 0.9915001033413661,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 7,
@@ -3823,7 +4483,9 @@
           "attacker_bond_share": 0.08397219038659336,
           "honest_bond_share": 0.9160278096134066,
           "honest_trust_mean": 0.9907249159896394,
-          "attacker_trust_mean": 0.9908972285274286
+          "attacker_trust_mean": 0.9908972285274286,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 8,
@@ -3835,7 +4497,9 @@
           "attacker_bond_share": 0.0840062797945534,
           "honest_bond_share": 0.9159937202054466,
           "honest_trust_mean": 0.9908271701316277,
-          "attacker_trust_mean": 0.9917472758740133
+          "attacker_trust_mean": 0.9917472758740133,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 9,
@@ -3847,7 +4511,9 @@
           "attacker_bond_share": 0.08405958386725498,
           "honest_bond_share": 0.9159404161327451,
           "honest_trust_mean": 0.990346602892161,
-          "attacker_trust_mean": 0.9914970400830295
+          "attacker_trust_mean": 0.9914970400830295,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 10,
@@ -3859,7 +4525,9 @@
           "attacker_bond_share": 0.08412267531915191,
           "honest_bond_share": 0.915877324680848,
           "honest_trust_mean": 0.9906454004137394,
-          "attacker_trust_mean": 0.9919074234231903
+          "attacker_trust_mean": 0.9919074234231903,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 11,
@@ -3871,7 +4539,9 @@
           "attacker_bond_share": 0.0842426387595454,
           "honest_bond_share": 0.9157573612404546,
           "honest_trust_mean": 0.9903998993408346,
-          "attacker_trust_mean": 0.9921697062752136
+          "attacker_trust_mean": 0.9921697062752136,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 12,
@@ -3883,7 +4553,9 @@
           "attacker_bond_share": 0.08413297741770874,
           "honest_bond_share": 0.9158670225822911,
           "honest_trust_mean": 0.9910196858862903,
-          "attacker_trust_mean": 0.991178159622363
+          "attacker_trust_mean": 0.991178159622363,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 13,
@@ -3895,7 +4567,9 @@
           "attacker_bond_share": 0.08420754972092473,
           "honest_bond_share": 0.9157924502790752,
           "honest_trust_mean": 0.9909544986341907,
-          "attacker_trust_mean": 0.9923841890119671
+          "attacker_trust_mean": 0.9923841890119671,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 14,
@@ -3907,7 +4581,9 @@
           "attacker_bond_share": 0.08424186480992987,
           "honest_bond_share": 0.9157581351900701,
           "honest_trust_mean": 0.9906434987416152,
-          "attacker_trust_mean": 0.9918991429361923
+          "attacker_trust_mean": 0.9918991429361923,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 15,
@@ -3919,7 +4595,9 @@
           "attacker_bond_share": 0.08431395304185449,
           "honest_bond_share": 0.9156860469581455,
           "honest_trust_mean": 0.990393149224613,
-          "attacker_trust_mean": 0.9920501754702559
+          "attacker_trust_mean": 0.9920501754702559,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 16,
@@ -3931,7 +4609,9 @@
           "attacker_bond_share": 0.08432303335386003,
           "honest_bond_share": 0.91567696664614,
           "honest_trust_mean": 0.990463424505847,
-          "attacker_trust_mean": 0.9916535189176099
+          "attacker_trust_mean": 0.9916535189176099,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 17,
@@ -3943,7 +4623,9 @@
           "attacker_bond_share": 0.08431803082534478,
           "honest_bond_share": 0.9156819691746553,
           "honest_trust_mean": 0.9907182699544701,
-          "attacker_trust_mean": 0.9917752430453114
+          "attacker_trust_mean": 0.9917752430453114,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 18,
@@ -3955,7 +4637,9 @@
           "attacker_bond_share": 0.0843549630855221,
           "honest_bond_share": 0.9156450369144779,
           "honest_trust_mean": 0.9907875091608713,
-          "attacker_trust_mean": 0.9921882491239451
+          "attacker_trust_mean": 0.9921882491239451,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 19,
@@ -3967,7 +4651,9 @@
           "attacker_bond_share": 0.08436307696486718,
           "honest_bond_share": 0.9156369230351328,
           "honest_trust_mean": 0.9907738578883728,
-          "attacker_trust_mean": 0.9919630883930818
+          "attacker_trust_mean": 0.9919630883930818,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 20,
@@ -3979,7 +4665,9 @@
           "attacker_bond_share": 0.08424495925687268,
           "honest_bond_share": 0.9157550407431272,
           "honest_trust_mean": 0.9907735103298965,
-          "attacker_trust_mean": 0.9907793316628901
+          "attacker_trust_mean": 0.9907793316628901,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 21,
@@ -3991,7 +4679,9 @@
           "attacker_bond_share": 0.08421904337485596,
           "honest_bond_share": 0.915780956625144,
           "honest_trust_mean": 0.9905116929416343,
-          "attacker_trust_mean": 0.9913032519795008
+          "attacker_trust_mean": 0.9913032519795008,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 22,
@@ -4003,7 +4693,9 @@
           "attacker_bond_share": 0.08423447381946204,
           "honest_bond_share": 0.915765526180538,
           "honest_trust_mean": 0.9908661600015208,
-          "attacker_trust_mean": 0.9919805950990714
+          "attacker_trust_mean": 0.9919805950990714,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 23,
@@ -4015,7 +4707,9 @@
           "attacker_bond_share": 0.08423604673873475,
           "honest_bond_share": 0.9157639532612653,
           "honest_trust_mean": 0.9904318304172729,
-          "attacker_trust_mean": 0.9914856505155667
+          "attacker_trust_mean": 0.9914856505155667,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 24,
@@ -4027,7 +4721,9 @@
           "attacker_bond_share": 0.08418411744176606,
           "honest_bond_share": 0.915815882558234,
           "honest_trust_mean": 0.9903585202289132,
-          "attacker_trust_mean": 0.9908758640419889
+          "attacker_trust_mean": 0.9908758640419889,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 25,
@@ -4039,7 +4735,9 @@
           "attacker_bond_share": 0.08414965016109359,
           "honest_bond_share": 0.9158503498389063,
           "honest_trust_mean": 0.9909718501263579,
-          "attacker_trust_mean": 0.9915660021815259
+          "attacker_trust_mean": 0.9915660021815259,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 26,
@@ -4051,7 +4749,9 @@
           "attacker_bond_share": 0.09322038041817025,
           "honest_bond_share": 0.9067796195818298,
           "honest_trust_mean": 0.008709012797456601,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 27,
@@ -4063,7 +4763,9 @@
           "attacker_bond_share": 0.10299110287174312,
           "honest_bond_share": 0.8970088971282569,
           "honest_trust_mean": 0.00894332334240458,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 28,
@@ -4075,7 +4777,9 @@
           "attacker_bond_share": 0.11356107852467229,
           "honest_bond_share": 0.8864389214753278,
           "honest_trust_mean": 0.008693991639483258,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 29,
@@ -4087,7 +4791,9 @@
           "attacker_bond_share": 0.12485164785170635,
           "honest_bond_share": 0.8751483521482937,
           "honest_trust_mean": 0.009027673486559081,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 30,
@@ -4099,7 +4805,9 @@
           "attacker_bond_share": 0.13702835071193575,
           "honest_bond_share": 0.8629716492880642,
           "honest_trust_mean": 0.008679639959636606,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 31,
@@ -4111,7 +4819,9 @@
           "attacker_bond_share": 0.1500181580351679,
           "honest_bond_share": 0.8499818419648321,
           "honest_trust_mean": 0.008725134563299252,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 32,
@@ -4123,7 +4833,9 @@
           "attacker_bond_share": 0.163779243890091,
           "honest_bond_share": 0.8362207561099089,
           "honest_trust_mean": 0.008914071345402239,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 33,
@@ -4135,7 +4847,9 @@
           "attacker_bond_share": 0.1783863415392866,
           "honest_bond_share": 0.8216136584607134,
           "honest_trust_mean": 0.008843959583099891,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 34,
@@ -4147,7 +4861,9 @@
           "attacker_bond_share": 0.19384535847128687,
           "honest_bond_share": 0.8061546415287131,
           "honest_trust_mean": 0.008773123960298078,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 35,
@@ -4159,7 +4875,9 @@
           "attacker_bond_share": 0.2100237511976244,
           "honest_bond_share": 0.7899762488023757,
           "honest_trust_mean": 0.008911523121695443,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 36,
@@ -4171,7 +4889,9 @@
           "attacker_bond_share": 0.2271483760619939,
           "honest_bond_share": 0.7728516239380061,
           "honest_trust_mean": 0.00860040989003119,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 37,
@@ -4183,7 +4903,9 @@
           "attacker_bond_share": 0.2445491380032395,
           "honest_bond_share": 0.7554508619967605,
           "honest_trust_mean": 0.009221942648432546,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 38,
@@ -4195,7 +4917,9 @@
           "attacker_bond_share": 0.2632253577570744,
           "honest_bond_share": 0.7367746422429255,
           "honest_trust_mean": 0.00845927665552224,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 39,
@@ -4207,7 +4931,9 @@
           "attacker_bond_share": 0.28204829291305755,
           "honest_bond_share": 0.7179517070869424,
           "honest_trust_mean": 0.008943073482190258,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 40,
@@ -4219,7 +4945,9 @@
           "attacker_bond_share": 0.3016287954850111,
           "honest_bond_share": 0.6983712045149889,
           "honest_trust_mean": 0.008705611423099295,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 41,
@@ -4231,7 +4959,9 @@
           "attacker_bond_share": 0.3215480771293382,
           "honest_bond_share": 0.6784519228706619,
           "honest_trust_mean": 0.008760427954905066,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 42,
@@ -4243,7 +4973,9 @@
           "attacker_bond_share": 0.34195243391910196,
           "honest_bond_share": 0.658047566080898,
           "honest_trust_mean": 0.008685711456089696,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 43,
@@ -4255,7 +4987,9 @@
           "attacker_bond_share": 0.36287010795370017,
           "honest_bond_share": 0.6371298920462998,
           "honest_trust_mean": 0.008494582209453299,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 44,
@@ -4267,7 +5001,9 @@
           "attacker_bond_share": 0.3835697575991646,
           "honest_bond_share": 0.6164302424008354,
           "honest_trust_mean": 0.00868496188228999,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 45,
@@ -4279,7 +5015,9 @@
           "attacker_bond_share": 0.40450865958533533,
           "honest_bond_share": 0.5954913404146647,
           "honest_trust_mean": 0.008576865476448753,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 46,
@@ -4291,7 +5029,9 @@
           "attacker_bond_share": 0.4250477166761435,
           "honest_bond_share": 0.5749522833238565,
           "honest_trust_mean": 0.008711769493628474,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 47,
@@ -4303,7 +5043,9 @@
           "attacker_bond_share": 0.44556398263046837,
           "honest_bond_share": 0.5544360173695316,
           "honest_trust_mean": 0.008634995495506422,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 48,
@@ -4315,7 +5057,9 @@
           "attacker_bond_share": 0.46492779816687896,
           "honest_bond_share": 0.5350722018331211,
           "honest_trust_mean": 0.008936401737853228,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 49,
@@ -4327,7 +5071,9 @@
           "attacker_bond_share": 0.4852087753346668,
           "honest_bond_share": 0.5147912246653333,
           "honest_trust_mean": 0.008475104833520515,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 50,
@@ -4339,7 +5085,9 @@
           "attacker_bond_share": 0.5037407907881354,
           "honest_bond_share": 0.49625920921186456,
           "honest_trust_mean": 0.008853023818246998,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 51,
@@ -4351,7 +5099,9 @@
           "attacker_bond_share": 0.5219985811748993,
           "honest_bond_share": 0.4780014188251008,
           "honest_trust_mean": 0.008741947613707694,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 52,
@@ -4363,7 +5113,9 @@
           "attacker_bond_share": 0.5389807641136084,
           "honest_bond_share": 0.46101923588639165,
           "honest_trust_mean": 0.008939336786861313,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 53,
@@ -4375,7 +5127,9 @@
           "attacker_bond_share": 0.5559543039193711,
           "honest_bond_share": 0.4440456960806289,
           "honest_trust_mean": 0.00873445354225186,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 54,
@@ -4387,7 +5141,9 @@
           "attacker_bond_share": 0.57264224047226,
           "honest_bond_share": 0.4273577595277399,
           "honest_trust_mean": 0.008610084976720118,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 55,
@@ -4399,7 +5155,9 @@
           "attacker_bond_share": 0.58984409495897,
           "honest_bond_share": 0.41015590504102994,
           "honest_trust_mean": 0.008317859855420122,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 56,
@@ -4411,7 +5169,9 @@
           "attacker_bond_share": 0.60465023499595,
           "honest_bond_share": 0.39534976500405,
           "honest_trust_mean": 0.008633955366720823,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 57,
@@ -4423,7 +5183,9 @@
           "attacker_bond_share": 0.6190952095384143,
           "honest_bond_share": 0.3809047904615857,
           "honest_trust_mean": 0.00856391133414774,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 58,
@@ -4435,7 +5197,9 @@
           "attacker_bond_share": 0.6320284461600458,
           "honest_bond_share": 0.3679715538399543,
           "honest_trust_mean": 0.008673927245165193,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 59,
@@ -4447,7 +5211,9 @@
           "attacker_bond_share": 0.6430444580615918,
           "honest_bond_share": 0.3569555419384081,
           "honest_trust_mean": 0.00889994927397187,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 60,
@@ -4459,7 +5225,9 @@
           "attacker_bond_share": 0.6563256539859248,
           "honest_bond_share": 0.34367434601407515,
           "honest_trust_mean": 0.00833956833155227,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 61,
@@ -4471,7 +5239,9 @@
           "attacker_bond_share": 0.6679056727115079,
           "honest_bond_share": 0.332094327288492,
           "honest_trust_mean": 0.008491751703255399,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 62,
@@ -4483,7 +5253,9 @@
           "attacker_bond_share": 0.6768811743884584,
           "honest_bond_share": 0.3231188256115416,
           "honest_trust_mean": 0.008783683080876582,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 63,
@@ -4495,7 +5267,9 @@
           "attacker_bond_share": 0.6889910615935041,
           "honest_bond_share": 0.3110089384064958,
           "honest_trust_mean": 0.008158190862139838,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 64,
@@ -4507,7 +5281,9 @@
           "attacker_bond_share": 0.6967705104177544,
           "honest_bond_share": 0.3032294895822457,
           "honest_trust_mean": 0.008713629823015785,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 65,
@@ -4519,7 +5295,9 @@
           "attacker_bond_share": 0.7032476311781514,
           "honest_bond_share": 0.2967523688218486,
           "honest_trust_mean": 0.008810916232312206,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 66,
@@ -4531,7 +5309,9 @@
           "attacker_bond_share": 0.710120524466253,
           "honest_bond_share": 0.28987947553374693,
           "honest_trust_mean": 0.008660174819207228,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 67,
@@ -4543,7 +5323,9 @@
           "attacker_bond_share": 0.7164225708315937,
           "honest_bond_share": 0.2835774291684062,
           "honest_trust_mean": 0.008667552747221153,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 68,
@@ -4555,7 +5337,9 @@
           "attacker_bond_share": 0.720975535870453,
           "honest_bond_share": 0.27902446412954696,
           "honest_trust_mean": 0.008850248539271128,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 69,
@@ -4567,7 +5351,9 @@
           "attacker_bond_share": 0.7255563919881165,
           "honest_bond_share": 0.2744436080118835,
           "honest_trust_mean": 0.008792120270001598,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 70,
@@ -4579,7 +5365,9 @@
           "attacker_bond_share": 0.7318377504231065,
           "honest_bond_share": 0.26816224957689344,
           "honest_trust_mean": 0.008479079373799903,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 71,
@@ -4591,7 +5379,9 @@
           "attacker_bond_share": 0.7376709189991962,
           "honest_bond_share": 0.26232908100080377,
           "honest_trust_mean": 0.008470007063674212,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 72,
@@ -4603,7 +5393,9 @@
           "attacker_bond_share": 0.7408443271639114,
           "honest_bond_share": 0.2591556728360887,
           "honest_trust_mean": 0.008778808804283498,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 73,
@@ -4615,7 +5407,9 @@
           "attacker_bond_share": 0.7442041146716669,
           "honest_bond_share": 0.2557958853283331,
           "honest_trust_mean": 0.00871087017303643,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 74,
@@ -4627,7 +5421,9 @@
           "attacker_bond_share": 0.7470459229056162,
           "honest_bond_share": 0.2529540770943838,
           "honest_trust_mean": 0.008725799683944819,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 75,
@@ -4639,7 +5435,9 @@
           "attacker_bond_share": 0.7484932394332697,
           "honest_bond_share": 0.2515067605667302,
           "honest_trust_mean": 0.008888951138332492,
-          "attacker_trust_mean": 0.9933071490757153
+          "attacker_trust_mean": 0.9933071490757153,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 76,
@@ -4651,7 +5449,9 @@
           "attacker_bond_share": 0.4220932046105909,
           "honest_bond_share": 0.577906795389409,
           "honest_trust_mean": 0.9907637327825264,
-          "attacker_trust_mean": 0.9923992072121761
+          "attacker_trust_mean": 0.9923992072121761,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 77,
@@ -4663,7 +5463,9 @@
           "attacker_bond_share": 0.3024717949789007,
           "honest_bond_share": 0.6975282050210994,
           "honest_trust_mean": 0.9910230499791101,
-          "attacker_trust_mean": 0.9918118922643971
+          "attacker_trust_mean": 0.9918118922643971,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 78,
@@ -4675,7 +5477,9 @@
           "attacker_bond_share": 0.240914712769976,
           "honest_bond_share": 0.759085287230024,
           "honest_trust_mean": 0.9907285315619636,
-          "attacker_trust_mean": 0.9912806127721592
+          "attacker_trust_mean": 0.9912806127721592,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 79,
@@ -4687,7 +5491,9 @@
           "attacker_bond_share": 0.2036069356727143,
           "honest_bond_share": 0.7963930643272856,
           "honest_trust_mean": 0.9909576124922478,
-          "attacker_trust_mean": 0.9924224662003625
+          "attacker_trust_mean": 0.9924224662003625,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 80,
@@ -4699,7 +5505,9 @@
           "attacker_bond_share": 0.1785922716590088,
           "honest_bond_share": 0.8214077283409913,
           "honest_trust_mean": 0.9908599257281636,
-          "attacker_trust_mean": 0.991786666095633
+          "attacker_trust_mean": 0.991786666095633,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 81,
@@ -4711,7 +5519,9 @@
           "attacker_bond_share": 0.16095276746494044,
           "honest_bond_share": 0.8390472325350595,
           "honest_trust_mean": 0.9906807934246373,
-          "attacker_trust_mean": 0.9925249220697017
+          "attacker_trust_mean": 0.9925249220697017,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 82,
@@ -4723,7 +5533,9 @@
           "attacker_bond_share": 0.1476164394618406,
           "honest_bond_share": 0.8523835605381593,
           "honest_trust_mean": 0.9908632335997164,
-          "attacker_trust_mean": 0.9916574611867064
+          "attacker_trust_mean": 0.9916574611867064,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 83,
@@ -4735,7 +5547,9 @@
           "attacker_bond_share": 0.13751239570228252,
           "honest_bond_share": 0.8624876042977175,
           "honest_trust_mean": 0.9904965049685266,
-          "attacker_trust_mean": 0.9922133179554298
+          "attacker_trust_mean": 0.9922133179554298,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 84,
@@ -4747,7 +5561,9 @@
           "attacker_bond_share": 0.12936643804395212,
           "honest_bond_share": 0.8706335619560479,
           "honest_trust_mean": 0.9905592916697267,
-          "attacker_trust_mean": 0.9911595063916734
+          "attacker_trust_mean": 0.9911595063916734,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 85,
@@ -4759,7 +5575,9 @@
           "attacker_bond_share": 0.12270203738288453,
           "honest_bond_share": 0.8772979626171155,
           "honest_trust_mean": 0.9908565959256698,
-          "attacker_trust_mean": 0.9908229451960521
+          "attacker_trust_mean": 0.9908229451960521,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 86,
@@ -4771,7 +5589,9 @@
           "attacker_bond_share": 0.11731816075932841,
           "honest_bond_share": 0.8826818392406717,
           "honest_trust_mean": 0.9904381901967835,
-          "attacker_trust_mean": 0.9908620041438229
+          "attacker_trust_mean": 0.9908620041438229,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 87,
@@ -4783,7 +5603,9 @@
           "attacker_bond_share": 0.11292512028884892,
           "honest_bond_share": 0.8870748797111512,
           "honest_trust_mean": 0.9903764084487828,
-          "attacker_trust_mean": 0.9914497402281662
+          "attacker_trust_mean": 0.9914497402281662,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 88,
@@ -4795,7 +5617,9 @@
           "attacker_bond_share": 0.10932801832058904,
           "honest_bond_share": 0.8906719816794109,
           "honest_trust_mean": 0.9905124207519183,
-          "attacker_trust_mean": 0.9923534723642586
+          "attacker_trust_mean": 0.9923534723642586,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 89,
@@ -4807,7 +5631,9 @@
           "attacker_bond_share": 0.1061137242181161,
           "honest_bond_share": 0.893886275781884,
           "honest_trust_mean": 0.9911178426577204,
-          "attacker_trust_mean": 0.9916458587657745
+          "attacker_trust_mean": 0.9916458587657745,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 90,
@@ -4819,7 +5645,9 @@
           "attacker_bond_share": 0.10345752031173336,
           "honest_bond_share": 0.8965424796882667,
           "honest_trust_mean": 0.9899143877273534,
-          "attacker_trust_mean": 0.990985803326177
+          "attacker_trust_mean": 0.990985803326177,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 91,
@@ -4831,7 +5659,9 @@
           "attacker_bond_share": 0.10117308076866688,
           "honest_bond_share": 0.8988269192313331,
           "honest_trust_mean": 0.9908347204328176,
-          "attacker_trust_mean": 0.9920023417095715
+          "attacker_trust_mean": 0.9920023417095715,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 92,
@@ -4843,7 +5673,9 @@
           "attacker_bond_share": 0.09918252930520363,
           "honest_bond_share": 0.9008174706947963,
           "honest_trust_mean": 0.9902331515932794,
-          "attacker_trust_mean": 0.9911870127745008
+          "attacker_trust_mean": 0.9911870127745008,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 93,
@@ -4855,7 +5687,9 @@
           "attacker_bond_share": 0.09748945701236679,
           "honest_bond_share": 0.9025105429876332,
           "honest_trust_mean": 0.9908409044845287,
-          "attacker_trust_mean": 0.9921376738656281
+          "attacker_trust_mean": 0.9921376738656281,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 94,
@@ -4867,7 +5701,9 @@
           "attacker_bond_share": 0.09610862941897,
           "honest_bond_share": 0.90389137058103,
           "honest_trust_mean": 0.9898792835950975,
-          "attacker_trust_mean": 0.9920454143247459
+          "attacker_trust_mean": 0.9920454143247459,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 95,
@@ -4879,7 +5715,9 @@
           "attacker_bond_share": 0.09468073180188176,
           "honest_bond_share": 0.9053192681981183,
           "honest_trust_mean": 0.9907475522660717,
-          "attacker_trust_mean": 0.9908201156582619
+          "attacker_trust_mean": 0.9908201156582619,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 96,
@@ -4891,7 +5729,9 @@
           "attacker_bond_share": 0.09349920918072753,
           "honest_bond_share": 0.9065007908192726,
           "honest_trust_mean": 0.9908054094439606,
-          "attacker_trust_mean": 0.9915826837374222
+          "attacker_trust_mean": 0.9915826837374222,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 97,
@@ -4903,7 +5743,9 @@
           "attacker_bond_share": 0.09241522371940893,
           "honest_bond_share": 0.9075847762805911,
           "honest_trust_mean": 0.9901303847077525,
-          "attacker_trust_mean": 0.9904203045915606
+          "attacker_trust_mean": 0.9904203045915606,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 98,
@@ -4915,7 +5757,9 @@
           "attacker_bond_share": 0.09143107526933418,
           "honest_bond_share": 0.9085689247306658,
           "honest_trust_mean": 0.9906950239810992,
-          "attacker_trust_mean": 0.9907354526691304
+          "attacker_trust_mean": 0.9907354526691304,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 99,
@@ -4927,7 +5771,9 @@
           "attacker_bond_share": 0.09067047645641058,
           "honest_bond_share": 0.9093295235435894,
           "honest_trust_mean": 0.9907907084005092,
-          "attacker_trust_mean": 0.9919424690027215
+          "attacker_trust_mean": 0.9919424690027215,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         },
         {
           "epoch": 100,
@@ -4939,7 +5785,9 @@
           "attacker_bond_share": 0.0900387088427738,
           "honest_bond_share": 0.9099612911572261,
           "honest_trust_mean": 0.9911740527894537,
-          "attacker_trust_mean": 0.992686774919559
+          "attacker_trust_mean": 0.992686774919559,
+          "deregistered_honest": 0,
+          "deregistered_attacker": 0
         }
       ]
     }

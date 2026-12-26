@@ -13,6 +13,29 @@ from typing import Any
 
 from .sim import DEFAULT_SEED, MECHANISMS, build_scenario, evaluate_mechanism
 
+def _epoch_chart_svg(seed: int = DEFAULT_SEED) -> str:
+    """Precomputed collusion-ramp epoch chart (v4): honest vs attacker dividend."""
+    from .epochs import run_epoch_scenario
+    run = run_epoch_scenario('collusion_ramp', seed=seed)
+    series = run['series']; cap = run['time_to_capture_epoch']
+    W,H,L,R,T,B = 1000,360,70,24,26,48
+    def X(e): return L + (e-1)/max(1,len(series)-1)*(W-L-R)
+    def Y(v): return T + (1-v)*(H-T-B)
+    def pts(key): return ' '.join(f'{X(r["epoch"]):.1f},{Y(r[key]):.1f}' for r in series)
+    grid = ''.join(f'<line x1="{L}" y1="{Y(v):.0f}" x2="{W-R}" y2="{Y(v):.0f}" stroke="#232c5c"/>'
+                   f'<text x="{L-10}" y="{Y(v)+4:.0f}" fill="#a7b0d8" font-size="13" text-anchor="end">{v:.1f}</text>'
+                   for v in (0,.25,.5,.75,1.0))
+    capline = ''
+    if cap:
+        capline = (f'<line x1="{X(cap):.0f}" y1="{T}" x2="{X(cap):.0f}" y2="{H-B}" stroke="#e3b341" stroke-dasharray="4 4"/>'
+                   f'<text x="{X(cap)+8:.0f}" y="{T+16}" fill="#e3b341" font-size="14">capture epoch {cap}</text>')
+    return (f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Epoch chart: honest reward share and attacker dividend share over 100 epochs">'
+            f'{grid}{capline}'
+            f'<polyline fill="none" stroke="#60a5fa" stroke-width="2.6" points="{pts("honest_reward_share")}"/>'
+            f'<polyline fill="none" stroke="#f87171" stroke-width="2.6" points="{pts("attacker_dividend_share")}"/>'
+            f'<text x="{(L+W-R)//2}" y="{H-12}" fill="#eef1ff" font-size="13" text-anchor="middle">Epoch (tempo) — collusion stake ramps 10% to 60%</text></svg>')
+
+
 DASHBOARD_SCENARIOS = ("collusion_ring", "sybil_swarm", "stake_whale")
 KAPPA_GRID = [round(0.30 + 0.05 * i, 2) for i in range(9)]  # 0.30 .. 0.70
 STAKE_GRID = [round(0.01 * i, 2) for i in range(81)]  # 0.00 .. 0.80
@@ -50,6 +73,7 @@ def render_dashboard_html(seed: int = DEFAULT_SEED) -> str:
     coll = data["scenarios"]["collusion_ring"]["0.50"]
     html_doc = _TEMPLATE.replace("__DATA_JSON__", data_json)
     html_doc = html_doc.replace("__SEED__", str(seed))
+    html_doc = html_doc.replace("__EPOCH_CHART__", _epoch_chart_svg(seed))
     html_doc = html_doc.replace("__CLIFF45__", f"{coll['yuma_kappa_clip'][45]:.4f}")
     html_doc = html_doc.replace("__CLIFF50__", f"{coll['yuma_kappa_clip'][50]:.4f}")
     html_doc = html_doc.replace(
@@ -144,6 +168,18 @@ _TEMPLATE = """<!DOCTYPE html>
       <th class="num">Attacker share</th><th>Reading</th></tr></thead>
       <tbody id="readout"></tbody>
     </table>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0 0 6px;font-size:17px">Multi-epoch: the capture cliff in time (v4)</h2>
+    <p class="caveat" style="margin:0 0 10px">Collusion stake ramps 10% to 60% over 100 epochs
+    (bond EMA alpha 0.1, seed __SEED__). <span style="color:#60a5fa">Honest reward share</span> holds
+    near 0.88 until attacker stake crosses 1&minus;kappa, then falls to 0 in one epoch;
+    <span style="color:#f87171">attacker dividend share</span> jumps the same epoch and keeps
+    compounding through bonds. Precomputed by <code>python3 -m yuma_attacklab epochs</code> —
+    commit-reveal delay does not move the capture epoch, and immunity pruning only helps while
+    newcomers are honest (see README v4 findings).</p>
+    __EPOCH_CHART__
   </section>
 
   <section class="card caveat">

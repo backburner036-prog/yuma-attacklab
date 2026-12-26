@@ -135,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path for dashboard HTML output (default: dashboard.html).")
     ep = subparsers.add_parser(
         "epochs",
-        help="Run multi-epoch bond-EMA dynamics (v3) and write JSON.",
+        help="Run multi-epoch dynamics (v4: bonds, commit-reveal, immunity) and write JSON.",
     )
     ep.add_argument("--scenario", default="all",
         choices=("all", *DYNAMIC_SCENARIOS),
@@ -150,6 +150,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Flat bonds EMA rate (default 0.1 = bonds_moving_avg 900000).")
     ep.add_argument("--liquid-alpha", action="store_true",
         help="Use liquid-alpha per-pair EMA rates (alpha_low 0.7, alpha_high 0.9).")
+    ep.add_argument("--commit-reveal-delay", type=int, default=0,
+        help="Epochs committed weights wait before applying (official default period 1; 0 = v3 behaviour).")
+    ep.add_argument("--quality-shock-epoch", type=int, default=None,
+        help="Epoch at which miner qualities rotate deterministically (makes delay measurable).")
+    ep.add_argument("--immunity-epochs", type=int, default=0,
+        help="Epochs a newcomer is immune from pruning (official 4096 blocks ~ 11 tempos).")
+    ep.add_argument("--prune-interval", type=int, default=0,
+        help="Every N epochs one newcomer registers and prunes the lowest-incentive prunable miner (0 = off).")
     ep.add_argument("--out-json", default="epochs.json")
     return parser
 
@@ -195,15 +203,23 @@ def main(argv: list[str] | None = None) -> int:
             results = run_epoch_suite(
                 epochs=args.epochs, seed=args.seed, kappa=args.kappa,
                 n_miners=args.miners, n_validators=args.validators,
-                bond_alpha=args.bond_alpha, liquid_alpha=args.liquid_alpha)
+                bond_alpha=args.bond_alpha, liquid_alpha=args.liquid_alpha,
+                commit_reveal_delay=args.commit_reveal_delay,
+                quality_shock_epoch=args.quality_shock_epoch,
+                immunity_epochs=args.immunity_epochs,
+                prune_interval=args.prune_interval)
             scenarios = results["scenarios"]
         else:
             one = run_epoch_scenario(
                 args.scenario, epochs=args.epochs, seed=args.seed,
                 kappa=args.kappa, n_miners=args.miners,
                 n_validators=args.validators, bond_alpha=args.bond_alpha,
-                liquid_alpha=args.liquid_alpha)
-            results = {"meta": {"tool": "yuma_attacklab", "version": "3.0.0",
+                liquid_alpha=args.liquid_alpha,
+                commit_reveal_delay=args.commit_reveal_delay,
+                quality_shock_epoch=args.quality_shock_epoch,
+                immunity_epochs=args.immunity_epochs,
+                prune_interval=args.prune_interval)
+            results = {"meta": {"tool": "yuma_attacklab", "version": "4.0.0",
                                 "mode": "multi_epoch", "seed": args.seed,
                                 "epochs": args.epochs},
                        "scenarios": {args.scenario: one}}
@@ -211,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
         out_json = Path(args.out_json)
         out_json.parent.mkdir(parents=True, exist_ok=True)
         out_json.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-        print(f"Yuma AttackLab v3.0.0 multi-epoch | seed={args.seed} "
+        print(f"Yuma AttackLab v4.0.0 multi-epoch | seed={args.seed} "
               f"| epochs={args.epochs} | kappa={args.kappa:.2f} "
               f"| bond_alpha={args.bond_alpha} | liquid_alpha={args.liquid_alpha}")
         print("-" * 104)

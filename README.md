@@ -1,5 +1,7 @@
 # Yuma AttackLab
 
+[![tests](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml/badge.svg)](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml)
+
 **Yuma AttackLab** (`yuma_attacklab`) is a lightweight, Python standard-library-only simulator for stress-testing Bittensor-style Yuma Consensus incentive mechanisms against adversarial validator and miner behaviors before mainnet deployment.
 
 It models a population of miners with ground-truth quality and stake-weighted validators, runs six adversarial scenarios across four aggregation mechanisms, sweeps attacker stake share to locate the exact breakpoint where honest miners lose majority rewards, and outputs both machine-readable JSON (`results.json`) and a self-contained static HTML/SVG report (`report.html`).
@@ -34,7 +36,7 @@ python3 -m yuma_attacklab run \
   --out-html report.html
 ```
 
-Run the multi-epoch bond-EMA dynamics (v3): validator bonds, dividends, and
+Run the multi-epoch dynamics (v4): validator bonds, dividends, commit-reveal delay, immunity pruning, and
 miner incentive over repeated epochs under dynamic attacks:
 
 ```bash
@@ -250,12 +252,64 @@ rebuild at alpha 0.1; liquid alpha closes most of the lag immediately,
 Sensitivity: capture epoch is invariant to bond alpha (81 at alpha 0.1, 0.01, and 0.001 - miner incentive never reads bonds), and smaller alpha shrinks both the dividend flip at capture (79.5% -> 63.1%) and the post-exit dividend lag, because bonds move less during capture in the first place. Try `--bond-alpha 0.01`.
 
 
+
+## Commit-Reveal + Immunity (v4)
+
+Two more documented mechanisms, both off by default so v3 numbers reproduce
+exactly; turn them on with flags:
+
+- `--commit-reveal-delay N`: applied weights are the rows committed N epochs
+  ago (official `commit_reveal_period` default 1 epoch, on-chain range
+  1-100; reveal is valid in exactly commit epoch + period -
+  https://www.bittensor.com/docs/hyperparameters/commit-reveal-period).
+  A weight-copier can only copy already-revealed rows, so its applied row is
+  the leader row committed 2N epochs ago. `--quality-shock-epoch E` rotates
+  miner qualities deterministically at epoch E so staleness is measurable.
+- `--immunity-epochs N --prune-interval K`: every K epochs one newcomer
+  registers on the full subnet and prunes the lowest-incentive prunable
+  miner; newcomers are immune for N epochs (official `immunity_period`
+  default 4096 blocks ~ 11.4 tempos; `MinNonImmuneUids` default 10 fallback
+  included - https://www.bittensor.com/docs/hyperparameters/immunity-period).
+  Minimal model, stated plainly: newcomers are honest with median honest
+  quality and zero bonds; registration burn cost and owner-immune UIDs are
+  not modelled.
+
+Findings (100 epochs, kappa 0.50; ranges across seeds 1/7/42/123/999):
+
+1. **Commit-reveal taxes copiers, modestly.** With a quality shock at epoch
+   50, copier cumulative dividend share falls 0.304-0.305 (delay 0) ->
+   0.301-0.302 (delay 1, the official default) -> 0.298-0.300 (delay 5):
+   stale copies misallocate after the shock, but bonds (alpha 0.1) smooth
+   most of the penalty. Delay is a copy tax, not a copy cure - a zero-effort
+   copier still keeps ~30% of dividends. The 2N staleness is an upper bound
+   for a pure copycat under timelocked commit-reveal (CRv3 rows are encrypted
+   until reveal, so there is nothing to sniff in the mempool); a copier doing
+   partial own evaluation sits between N and 2N.
+2. **Commit-reveal does not delay capture.** Collusion-ramp capture epoch is
+   81 at delay 0, 1, and 5 on every seed: attacker boost rows do not go
+   stale, and consensus reads current stake. Budget for the cliff in stake,
+   not in epochs of warning.
+3. **Immunity pruning can block the ramp - if newcomers are honest.** With
+   immunity 11 epochs and one registration every 5 epochs, capture never
+   happens (cumulative honest share 0.994-0.995): the 4 attacker miners are
+   pruned as lowest-incentive before the cliff. The cost is churn: 15 of 19
+   pruned miners are honest. This is a hyper-churn stress test, not a
+   realistic subnet projection: at realistic churn (registration every
+   25-50 epochs) capture returns at epoch 81 unchanged; the defence only
+   holds at registration every <=10 epochs. If the attacker re-registers
+   (burn cost not modelled), it weakens further - a churn budget, not a wall.
+
+The dashboard now also renders the precomputed epoch chart (honest share vs
+attacker dividend share, capture epoch marked) so the epoch-81 cliff is
+visible without running the CLI. CI runs the 27-test suite on Python
+3.11/3.12 (`.github/workflows/test.yml`).
+
 ---
 
 ## Disclosure
 
 - **Hackathon build**: All code and documentation in this package were newly written for the 2026 Bittensor Global Hackathon (Track 2: Developer Tools & Infrastructure).
-- **Simplified model**: `yuma_attacklab` implements a simplified model of Yuma Consensus (stake-weighted \(\kappa\)-median consensus, upward clipping, sigmoid trust, and - v3 - multi-epoch bond EMA with optional liquid alpha at official default parameters). It is **not** an exact Bittensor chain implementation: instant bonds are the clipped weights, dividends are stake times bond-weighted incentive, and it omits commit-reveal delays, immunity periods, deregistration, alpha-price/emission splits, and subtensor fixed-point arithmetic.
+- **Simplified model**: `yuma_attacklab` implements a simplified model of Yuma Consensus (stake-weighted \(\kappa\)-median consensus, upward clipping, sigmoid trust, multi-epoch bond EMA with optional liquid alpha, commit-reveal delay, and immunity pruning at official default parameters). It is **not** an exact Bittensor chain implementation: instant bonds are the clipped weights, dividends are stake times bond-weighted incentive, newcomers in the immunity model are honest by construction, and it omits registration burn cost, owner-immune UIDs, alpha-price/emission splits, and subtensor fixed-point arithmetic.
 - **Offline & zero-dependency**: Uses only the Python standard library. Performs no chain RPC calls, no network access, and requires no API keys or credentials.
 - **Author**: AKAS
 - **License**: MIT (see `LICENSE`).

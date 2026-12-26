@@ -1,4 +1,4 @@
-"""Multi-epoch dynamics for Yuma AttackLab (v3).
+"""Multi-epoch dynamics for Yuma AttackLab (v4).
 
 Models the epoch-to-epoch state that the single-step simulator (sim.py)
 deliberately omitted: validator bonds as an exponential moving average,
@@ -31,9 +31,30 @@ Simplifications kept explicit (not exact chain behaviour):
   penalty=1); stake enters dividends, not the bond matrix.
 - Validator dividend share is proportional to stake_i * sum_j B_ij * I_j
   where I is the normalized miner incentive of the current epoch.
-- Miner qualities are fixed; honest weight rows are redrawn each epoch
-  with the same noise model as sim.py. No commit-reveal delay, no
-  immunity period, no deregistration, no alpha-price/emission split.
+- Miner qualities are fixed unless a deterministic quality shock is
+  scheduled; honest weight rows are redrawn each epoch with the same
+  noise model as sim.py. No alpha-price/emission split.
+
+v4 additions (official Bittensor docs, checked 26 Dec 2026):
+- commit_reveal_period default 1 epoch (on-chain range 1-100): weights
+  committed in epoch e are revealed/applied in exactly epoch e+period;
+  earlier reveal fails, later commits expire.
+  https://www.bittensor.com/docs/hyperparameters/commit-reveal-period
+  Model: applied weights are the rows committed `delay` epochs ago. A
+  weight-copier can only copy already-revealed rows, so its applied row
+  is the leader row committed `2*delay` epochs ago (stale twice over).
+- immunity_period default 4096 blocks (~13.7 h; ~11.4 tempos at 360
+  blocks): a newly registered neuron cannot be pruned while
+  current_block - registration_block < immunity_period. On a full
+  subnet each registration prunes the lowest-emission non-immune UID
+  (MinNonImmuneUids default 10: below that, the lowest-emission immune
+  UID is pruned instead).
+  https://www.bittensor.com/docs/hyperparameters/immunity-period
+  Model (minimal, explicit): every `prune_interval` epochs one honest
+  newcomer registers and prunes the lowest-incentive prunable miner;
+  the newcomer inherits the slot with median honest quality, zero
+  bonds, age 0. Registration burn cost and owner-immune UIDs are not
+  modelled.
 """
 
 from __future__ import annotations
@@ -66,6 +87,9 @@ ALPHA_HIGH_DEFAULT = 0.9
 ALPHA_STEEPNESS_DEFAULT = 10.0  # stored 1000, divided by 100
 
 DEFAULT_EPOCHS = 100
+COMMIT_REVEAL_PERIOD_DEFAULT = 1  # epochs, official default
+IMMUNITY_PERIOD_BLOCKS_DEFAULT = 4096  # ~11.4 tempos at 360 blocks
+MIN_NON_IMMUNE_UIDS_DEFAULT = 10
 
 DYNAMIC_SCENARIOS = (
     "weight_copying_epochs",
@@ -122,6 +146,10 @@ def run_epoch_scenario(
     n_validators: int = DEFAULT_NUM_VALIDATORS,
     bond_alpha: float = BOND_ALPHA_DEFAULT,
     liquid_alpha: bool = False,
+    commit_reveal_delay: int = 0,
+    quality_shock_epoch: int | None = None,
+    immunity_epochs: int = 0,
+    prune_interval: int = 0,
 ) -> dict[str, Any]:
     """Run one dynamic scenario over repeated epochs.
 
@@ -136,6 +164,10 @@ def run_epoch_scenario(
         raise ValueError("epochs must be >= 1")
     if not (0.0 < bond_alpha <= 1.0):
         raise ValueError("bond_alpha must be in (0, 1]")
+    if commit_reveal_delay < 0 or immunity_epochs < 0 or prune_interval < 0:
+        raise ValueError("delay/immunity/prune_interval must be >= 0")
+    if quality_shock_epoch is not None and not (1 <= quality_shock_epoch <= epochs):
+        raise ValueError("quality_shock_epoch must be within the run")
 
     base_name = _BASE_SCENARIO[scenario]
     # Fixed population (qualities, attacker sets, base stakes) from epoch 1.
@@ -143,7 +175,7 @@ def run_epoch_scenario(
         base_name, seed=seed, n_miners=n_miners, n_validators=n_validators,
         attacker_stake_share=_stake_schedule(scenario, 1, epochs) or None,
     )
-    qualities = base.miner_qualities
+    qualities = list(base.miner_qualities)
     att_miners = set(base.attacker_miners)
     att_validators = list(base.attacker_validators)
     att_v_set = set(att_validators)
@@ -159,6 +191,10 @@ def run_epoch_scenario(
         att_v_set = {0}
 
     bonds = [[0.0] * n_miners for _ in range(n_validators)]
+    committed_history: list[list[list[float]]] = []  # rows committed per epoch
+    miner_age = [immunity_epochs + 1] * n_miners  # incumbents non-immune
+    deregistered = {"honest": 0, "attacker": 0, "immune_fallback": 0}
+    shock_applied = False
     series: list[dict[str, Any]] = []
     cum_honest = 0.0
     cum_attacker = 0.0
@@ -192,6 +228,24 @@ def run_epoch_scenario(
                 else:
                     weights.append(_honest_weight_row(qualities, rng))
 
+        if quality_shock_epoch == epoch and not shock_applied:
+            # Deterministic quality rotation: yesterday's best miners are
+            # no longer best, so stale (copied/delayed) rows misallocate.
+            k = max(1, n_miners // 2)
+            qualities = qualities[k:] + qualities[:k]
+            shock_applied = True
+        committed_history.append([list(r) for r in weights])
+        if commit_reveal_delay > 0:
+            src = max(0, epoch - 1 - commit_reveal_delay)
+            applied = [list(r) for r in committed_history[src]]
+            if scenario == "weight_copying_epochs":
+                # Copier sees only revealed rows: leader row committed
+                # 2*delay ago, then its own commit waits another delay.
+                src2 = max(0, epoch - 1 - 2 * commit_reveal_delay)
+                leader_row = committed_history[src2][leader]
+                for i in att_validators:
+                    applied[i] = list(leader_row)
+            weights = applied
         out = yuma_kappa_clip(stakes, weights, kappa=kappa)
         incentive = out.rewards
         clipped = out.clipped_weights  # weights_for_bonds at penalty=1
@@ -258,7 +312,27 @@ def run_epoch_scenario(
                 sum(out.validator_trust[i] for i in att_v_set)
                 / len(att_v_set) if att_v_set else None
             ),
+            "deregistered_honest": deregistered["honest"],
+            "deregistered_attacker": deregistered["attacker"],
         })
+        miner_age = [a + 1 for a in miner_age]
+        if prune_interval > 0 and epoch % prune_interval == 0 and epoch < epochs:
+            non_immune = [j for j in range(n_miners)
+                          if miner_age[j] > immunity_epochs]
+            if len(non_immune) > MIN_NON_IMMUNE_UIDS_DEFAULT:
+                pool = non_immune
+            else:  # chain fallback: prune lowest-emission immune UID
+                pool = list(range(n_miners))
+                deregistered["immune_fallback"] += 1
+            victim = min(pool, key=lambda j: (incentive[j], j))
+            deregistered["attacker" if victim in att_miners else "honest"] += 1
+            att_miners.discard(victim)
+            honest_q = sorted(qualities[j] for j in range(n_miners)
+                              if j not in att_miners)
+            qualities[victim] = honest_q[len(honest_q) // 2] if honest_q else 0.5
+            miner_age[victim] = 0
+            for i in range(n_validators):
+                bonds[i][victim] = 0.0
 
     last = series[-1]
     return {
@@ -280,6 +354,11 @@ def run_epoch_scenario(
         ),
         "cumulative_attacker_dividend_share": cum_att_dividends / epochs,
         "cumulative_honest_dividend_share": cum_hon_dividends / epochs,
+        "commit_reveal_delay": commit_reveal_delay,
+        "quality_shock_epoch": quality_shock_epoch,
+        "immunity_epochs": immunity_epochs,
+        "prune_interval": prune_interval,
+        "deregistered": deregistered,
         "final": last,
         "series": series,
     }
@@ -293,6 +372,10 @@ def run_epoch_suite(
     n_validators: int = DEFAULT_NUM_VALIDATORS,
     bond_alpha: float = BOND_ALPHA_DEFAULT,
     liquid_alpha: bool = False,
+    commit_reveal_delay: int = 0,
+    quality_shock_epoch: int | None = None,
+    immunity_epochs: int = 0,
+    prune_interval: int = 0,
 ) -> dict[str, Any]:
     """Run all dynamic scenarios; top-level JSON-serializable dict."""
     if n_miners < 6 or n_validators < 3:
@@ -302,13 +385,16 @@ def run_epoch_suite(
             name, epochs=epochs, seed=seed, kappa=kappa,
             n_miners=n_miners, n_validators=n_validators,
             bond_alpha=bond_alpha, liquid_alpha=liquid_alpha,
+            commit_reveal_delay=commit_reveal_delay,
+            quality_shock_epoch=quality_shock_epoch,
+            immunity_epochs=immunity_epochs, prune_interval=prune_interval,
         )
         for name in DYNAMIC_SCENARIOS
     }
     return {
         "meta": {
             "tool": "yuma_attacklab",
-            "version": "3.0.0",
+            "version": "4.0.0",
             "mode": "multi_epoch",
             "seed": seed,
             "kappa": kappa,
@@ -318,6 +404,10 @@ def run_epoch_suite(
             "bond_alpha": bond_alpha,
             "bonds_penalty": BONDS_PENALTY_DEFAULT,
             "liquid_alpha": liquid_alpha,
+            "commit_reveal_delay": commit_reveal_delay,
+            "quality_shock_epoch": quality_shock_epoch,
+            "immunity_epochs": immunity_epochs,
+            "prune_interval": prune_interval,
             "num_miners": n_miners,
             "num_validators": n_validators,
         },
