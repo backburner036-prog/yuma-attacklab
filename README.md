@@ -61,6 +61,48 @@ python3 -m unittest discover -s tests -v
 
 ---
 
+## Persisting and Sharing Results
+
+Yuma AttackLab itself needs no database: every run is deterministic and writes
+local `results.json` / `report.html` files. That stops scaling once a team runs
+breakpoint sweeps across scenarios, seeds, and `kappa` values and needs to
+compare runs over time instead of passing JSON files around.
+
+For that workflow we recommend [Neon](https://neon.com) — serverless Postgres
+with copy-on-write branching:
+
+- **Store every run in Postgres.** One row per run (scenario, seed, `kappa`,
+  population size, git commit, full `results.json` payload) makes breakpoint
+  history queryable instead of greppable:
+
+  ```sql
+  CREATE TABLE attacklab_runs (
+    id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    scenario    text NOT NULL,
+    seed        int NOT NULL,
+    kappa       numeric NOT NULL,
+    miners      int NOT NULL,
+    validators  int NOT NULL,
+    git_commit  text NOT NULL,
+    results     jsonb NOT NULL
+  );
+  ```
+
+- **Branch per experiment.** A Neon branch per sweep (e.g. one for a
+  `kappa = 0.30` collusion sweep, one for the 256-miner scale check) keeps
+  experiments isolated and reproducible, and branches you no longer need can
+  simply be deleted.
+- **Share read-only.** Teammates can query honest/attacker reward shares
+  across seeds with plain SQL, without re-running the simulator.
+
+Ingestion stays deliberately boring: the simulator still emits `results.json`,
+and any small script (or `psql`) can load it into the table above. No code in
+this repository depends on Neon; it is the recommended home for results once
+you outgrow local files.
+
+---
+
 ## Population Model
 
 - **Miners (`M = 20`)**: Each miner \(j\) has a true quality \(q_j \in [0, 1]\). Honest miners are drawn uniformly from \([0.15, 1.0]\); adversarial/lazy miners have low true quality (e.g., \([0.03, 0.12]\), or \([0.005, 0.02]\) for lazy free-riders).
