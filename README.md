@@ -1,5 +1,7 @@
 # Yuma AttackLab
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 [![tests](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml/badge.svg)](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml)
 
 **Yuma AttackLab** (`yuma_attacklab`) is a lightweight, Python standard-library-only simulator for stress-testing Bittensor-style Yuma Consensus incentive mechanisms against adversarial validator and miner behaviors before mainnet deployment.
