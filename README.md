@@ -1,5 +1,7 @@
 # Yuma AttackLab
 
+Docs: [FAQ](FAQ.md) · [AGENTS.md](AGENTS.md) · [CHANGELOG](CHANGELOG.md)
+
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 [![tests](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml/badge.svg)](https://github.com/backburner036-prog/yuma-attacklab/actions/workflows/test.yml)
