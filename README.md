@@ -361,3 +361,5 @@ visible without running the CLI. CI runs the 27-test suite on Python
 - **License**: MIT (see `LICENSE`).
 
 **Docs:** [Development guide](docs/DEVELOPMENT.md)
+
+**Docs:** [Troubleshooting](docs/TROUBLESHOOTING.md)
