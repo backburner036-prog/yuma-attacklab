@@ -359,3 +359,5 @@ visible without running the CLI. CI runs the 27-test suite on Python
 - **Offline & zero-dependency**: Uses only the Python standard library. Performs no chain RPC calls, no network access, and requires no API keys or credentials.
 - **Author**: AKAS
 - **License**: MIT (see `LICENSE`).
+
+**Docs:** [Development guide](docs/DEVELOPMENT.md)
